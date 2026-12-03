@@ -1,0 +1,2445 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Từ Outfit Đến Mùi Hương — YaMe × MBB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       YaMe — Minimalist Editorial Presentation System (16:9 · 1280×720)
+       Palette: #000000 · #fdfcfa · #fbb118 · #454a4c · #f1f0ec
+       Typography: EB Garamond (Display, Light) + Inter (Body)
+       ========================================================================== */
+    :root {
+      --black: #000000;
+      --ivory: #fdfcfa;
+      --gold: #fbb118;
+      --grey-dark: #454a4c;
+      --grey-light: #f1f0ec;
+      --border: #e4e1d9;
+      --font-display: 'EB Garamond', Georgia, serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --slide-w: 1280px;
+      --slide-h: 720px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #141413;
+      color: var(--black);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.deck-mode {
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .deck {
+      position: relative;
+      width: var(--slide-w);
+      height: var(--slide-h);
+      transform-origin: center center;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: var(--slide-w);
+      height: var(--slide-h);
+      background: var(--ivory);
+      color: var(--black);
+      padding: 40px 52px 32px;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .slide.is-active { display: flex; }
+    .slide.is-dark { background: var(--black); color: var(--ivory); }
+    .slide.no-pad { padding: 0; }
+
+    /* Overview Grid */
+    body.overview-mode {
+      overflow: auto;
+      height: auto;
+      padding: 40px 32px 96px;
+      background: #181817;
+    }
+    body.overview-mode .deck {
+      width: 100%;
+      height: auto;
+      transform: none !important;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 24px;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+    body.overview-mode .slide-thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: 8px;
+      cursor: pointer;
+      outline: 2px solid transparent;
+    }
+    body.overview-mode .slide-thumb-wrap:hover { outline-color: var(--gold); }
+
+    /* Screen Controls */
+    .deck-controls {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      background: rgba(0, 0, 0, 0.86);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(253, 252, 250, 0.14);
+      border-radius: 999px;
+      color: var(--ivory);
+      font-size: 12px;
+      user-select: none;
+    }
+    .deck-controls button {
+      background: transparent;
+      border: 0;
+      color: var(--ivory);
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .deck-controls button:hover { background: rgba(253, 252, 250, 0.14); }
+    .deck-controls .counter { min-width: 56px; text-align: center; font-variant-numeric: tabular-nums; color: #cfcdc7; }
+    .deck-controls .sep { width: 1px; height: 14px; background: rgba(253, 252, 250, 0.2); }
+
+    /* Shared Chrome */
+    .slide-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 18px;
+      flex-shrink: 0;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--grey-dark);
+      margin-bottom: 6px;
+    }
+    .eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 24px;
+      height: 2px;
+      background: var(--gold);
+    }
+    .h-display {
+      font-family: var(--font-display);
+      font-weight: 300;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      line-height: 1.08;
+      margin: 0;
+      color: var(--black);
+    }
+    .slide.is-dark .h-display { color: var(--ivory); }
+    .h-cover { font-size: 62px; font-weight: 300; line-height: 1.04; }
+    .h-title { font-size: 38px; }
+    .h-title-sm { font-size: 34px; }
+
+    .subtitle {
+      margin: 5px 0 0;
+      font-size: 14px;
+      color: var(--grey-dark);
+      line-height: 1.45;
+    }
+    .slide-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .slide-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--grey-dark);
+      flex-shrink: 0;
+    }
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--black);
+    }
+    .slide.is-dark .brand-lockup { color: var(--ivory); }
+    .brand-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); display: inline-block; }
+    .page-num { font-variant-numeric: tabular-nums; color: var(--grey-dark); font-weight: 500; }
+
+    /* Photos */
+    .photo {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-sm);
+      background: var(--grey-light);
+      margin: 0;
+    }
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-tag {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      background: rgba(0, 0, 0, 0.82);
+      color: var(--ivory);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      border-left: 2px solid var(--gold);
+    }
+
+    /* Markmap & Structural Primitives */
+    .mm-root {
+      background: var(--black);
+      color: var(--ivory);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      border-left: 3px solid var(--gold);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .mm-root .mm-kicker {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 3px;
+    }
+    .mm-root .mm-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 300;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      line-height: 1.15;
+    }
+
+    .mm-branch {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      position: relative;
+    }
+    .mm-branch.is-soft { background: var(--grey-light); border-color: transparent; }
+    .mm-branch.is-dark { background: var(--black); color: var(--ivory); border-color: var(--black); }
+
+    .mm-leaf-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .mm-leaf-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 13px;
+      color: var(--grey-dark);
+      line-height: 1.42;
+    }
+    .mm-leaf-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 9px;
+      height: 1.5px;
+      background: var(--gold);
+    }
+    .mm-leaf-list strong { color: var(--black); font-weight: 600; }
+
+    .mm-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .card { background: var(--grey-light); border-radius: var(--radius-sm); padding: 16px 18px; }
+    .card-white { background: #ffffff; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px 18px; }
+    .card-dark { background: var(--black); color: var(--ivory); border-radius: var(--radius-sm); padding: 16px 18px; }
+    .gold-rule { width: 28px; height: 2px; background: var(--gold); display: block; margin-bottom: 10px; }
+    .label-xs {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--grey-dark);
+      margin-bottom: 5px;
+    }
+    .callout-gold {
+      background: var(--grey-light);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: var(--black);
+      line-height: 1.45;
+    }
+    .callout-dark {
+      background: var(--black);
+      color: var(--ivory);
+      border-left: 3px solid var(--gold);
+      border-radius: var(--radius-sm);
+      padding: 11px 16px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+    .callout-dark strong { color: var(--gold); }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      background: var(--grey-light);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--black);
+    }
+    .chip-dark { background: var(--black); color: var(--ivory); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+
+    /* SLIDE 1: COVER */
+    .cover-layout {
+      display: grid;
+      grid-template-columns: 1.02fr 1fr;
+      height: 720px;
+      width: 1280px;
+      overflow: hidden;
+    }
+    .cover-left {
+      padding: 48px 48px 42px 58px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 720px;
+    }
+    .cover-right {
+      padding: 26px 30px 26px 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 12px;
+      height: 720px;
+      min-height: 0;
+    }
+    .cover-right .photo { min-height: 0; min-width: 0; height: 100%; }
+
+    /* SLIDE 4: FULL-BODY RULE CARDS */
+    .rule-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .rule-photo-stage {
+      background: var(--grey-light);
+      height: 296px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+    .rule-photo-stage img {
+      height: 100%;
+      width: auto;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+    }
+    .rule-text {
+      padding: 14px 18px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* SINGLE CLEAN PORTRAIT LAYOUT FOR SLIDES 5-8 & 11-14 */
+    .split-portrait {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 28px;
+      flex: 1;
+      min-height: 0;
+    }
+    .portrait-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 0;
+    }
+    .portrait-col .photo {
+      flex: 1;
+      min-height: 0;
+    }
+
+    .logic-flow {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 0;
+    }
+    .flow-row {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+    .flow-tag {
+      background: var(--black);
+      color: var(--ivory);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-left: 3px solid var(--gold);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .flow-tag.soft {
+      background: var(--grey-light);
+      color: var(--black);
+      border-left: 3px solid var(--black);
+    }
+
+    /* TABLES */
+    .yame-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+    .yame-table th {
+      background: var(--grey-light);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--black);
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .yame-table td {
+      padding: 10.5px 14px;
+      font-size: 13px;
+      border-bottom: 1px solid var(--border);
+      color: var(--grey-dark);
+      vertical-align: middle;
+    }
+    .yame-table tr:last-child td { border-bottom: 0; }
+    .yame-table td.col-strong { color: var(--black); font-weight: 600; }
+    .yame-table td.center, .yame-table th.center { text-align: center; }
+    .row-highlight td { background: #faf6eb; color: var(--black); font-weight: 500; }
+
+    .dot-solid { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--black); }
+    .dot-outline { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 1.8px solid var(--grey-dark); }
+
+    .bar-track { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 8px 0 6px; }
+    .bar-seg { height: 5px; border-radius: 2px; background: #dedcd5; }
+    .bar-seg.on { background: var(--black); }
+    .card-dark .bar-seg { background: rgba(253, 252, 250, 0.2); }
+    .card-dark .bar-seg.on { background: var(--gold); }
+
+    .mix-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .mix-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .mix-thumb {
+      width: 66px;
+      height: 74px;
+      flex-shrink: 0;
+      border-radius: 5px;
+      overflow: hidden;
+      background: var(--grey-light);
+    }
+    .mix-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* Note Thumbnails, YaMe Icon Badges & Slide 18 Product Stage */
+    .note-cell {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .note-thumb {
+      width: 40px;
+      height: 40px;
+      border-radius: 6px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--grey-light);
+    }
+    .yame-table.is-compact th { padding: 9px 14px; }
+    .yame-table.is-compact td { padding: 6px 14px; }
+
+    .yame-mini-icon {
+      width: 15px;
+      height: 15px;
+      object-fit: contain;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+    .card-dark .yame-mini-icon,
+    .slide.is-dark .yame-mini-icon {
+      filter: brightness(0) invert(1);
+    }
+    .yame-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .yame-card-top .label-xs { margin-bottom: 0; }
+
+    .prod-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .prod-img-wrap {
+      flex: 1;
+      min-height: 0;
+      margin: 8px 0;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .prod-img-wrap img {
+      width: 100%;
+      height: 100%;
+      max-height: 195px;
+      object-fit: contain;
+      display: block;
+      border-radius: 6px;
+    }
+
+    /* PRINT / PDF */
+    @page { size: 1280px 720px; margin: 0; }
+    @media print {
+      html, body {
+        background: var(--ivory) !important;
+        width: 1280px !important;
+        height: auto !important;
+        overflow: visible !important;
+        display: block !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .deck-controls { display: none !important; }
+      .deck { width: 1280px !important; height: auto !important; transform: none !important; display: block !important; }
+      .slide {
+        position: relative !important;
+        display: flex !important;
+        width: 1280px !important;
+        height: 720px !important;
+        page-break-after: always;
+        break-after: page;
+        overflow: hidden !important;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body class="deck-mode">
+
+  <div class="deck" id="deck">
+
+    <!-- ======================================================================
+         SLIDE 01 — COVER
+         ====================================================================== -->
+    <section class="slide is-dark no-pad is-active">
+      <div class="cover-layout">
+        <div class="cover-left">
+          <div class="brand-lockup" style="font-size: 14px;">
+            <span>YaMe.vn</span>
+            <span class="brand-dot"></span>
+            <span style="font-weight: 400; color: #cfcdc7;">× MBB</span>
+          </div>
+
+          <div>
+            <span class="gold-rule" style="width: 36px; margin-bottom: 22px;"></span>
+            <h1 class="h-display h-cover">Từ Outfit<br />Đến Mùi Hương</h1>
+            <p style="margin: 18px 0 0; font-size: 16px; color: #cfcdc7; max-width: 430px; line-height: 1.6;">
+              Mặc mùi hương như mặc một outfit.
+            </p>
+          </div>
+
+          <div style="border-top: 1px solid rgba(253,252,250,0.16); padding-top: 16px; font-size: 12.5px; color: #a9a7a1;">
+            Workshop trải nghiệm mùi hương · YaMe × MBB
+          </div>
+        </div>
+
+        <div class="cover-right">
+          <figure class="photo">
+            <img src="assets/slides/cover-work.jpg" alt="Đi làm" />
+            <span class="photo-tag">Đi làm</span>
+          </figure>
+          <figure class="photo">
+            <img src="assets/slides/cover-party.jpg" alt="Đi tiệc" />
+            <span class="photo-tag">Đi tiệc</span>
+          </figure>
+          <figure class="photo">
+            <img src="assets/slides/cover-travel.jpg" alt="Du lịch" />
+            <span class="photo-tag">Du lịch</span>
+          </figure>
+          <figure class="photo">
+            <img src="assets/slides/cover-sport.jpg" alt="Đi tập" />
+            <span class="photo-tag">Đi tập</span>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SLIDE 02 — GUEST SPEAKER
+         ====================================================================== -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">Guest Speaker</div>
+          <h2 class="h-display h-title">Mr. Phúc Nhân</h2>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div style="display:grid; grid-template-columns: 390px 1fr; gap: 30px; flex:1; min-height:0;">
+          <div style="background:var(--black); color:var(--ivory); border-radius:var(--radius-md); padding:32px 30px; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div class="label-xs" style="color:#b7b5af;">Kinh nghiệm ngành hương</div>
+              <div style="font-family:var(--font-display); font-size:108px; font-weight:300; line-height:0.9; color:var(--gold);">08</div>
+              <div style="font-size:18px; font-weight:500; margin-top:10px; line-height:1.4;">năm trong ngành nước hoa,<br />từ năm 2018</div>
+            </div>
+            <div style="border-top:1px solid rgba(253,252,250,0.18); padding-top:16px;">
+              <div style="font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:4px;">Dấu ấn quốc tế</div>
+              <div style="font-size:14px; font-weight:600;">ICON’S 26 · Fragrances Created in Asia</div>
+              <div style="font-size:12.5px; color:#b7b5af; margin-top:2px;">Bảo tàng Nước hoa Quốc tế, Grasse (Pháp)</div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; justify-content:center; gap:16px;">
+            <div class="mm-branch is-soft" style="padding:20px 22px;">
+              <div class="label-xs">Học vấn</div>
+              <div style="font-size:17px; font-weight:600; margin-bottom:4px;">Cử nhân Marketing · Thạc sĩ Quản trị Kinh doanh</div>
+              <div style="font-size:13.5px; color:var(--grey-dark);">ĐH Kinh tế TP.HCM (UEH) · ĐH Northampton (Anh)</div>
+            </div>
+            <div class="mm-branch is-soft" style="padding:20px 22px;">
+              <div class="label-xs">Hàng không</div>
+              <div style="font-size:17px; font-weight:600; margin-bottom:4px;">Phi công A320 — Pacific Airlines</div>
+              <div style="font-size:13.5px; color:var(--grey-dark);">Đào tạo bay chuyên nghiệp tại Mỹ.</div>
+            </div>
+            <div class="callout-gold" style="font-size:14px; padding:14px 18px;">
+              “Mùi hương không cần phức tạp — chỉ cần <strong>đúng người</strong>, <strong>đúng outfit</strong> và <strong>đúng không gian</strong>.”
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <div class="brand-lockup"><span>YaMe.vn</span><span class="brand-dot"></span><span>MBB</span></div>
+        <span class="page-num">02 / 22</span>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SLIDE 03 — AGENDA (MARKMAP)
+         ====================================================================== -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">Agenda</div>
+          <h2 class="h-display h-title">Từ Outfit Đến Mùi Hương</h2>
+        </div>
+      </div>
+
+      <div class="slide-body" style="justify-content:center;">
+        <div style="position:relative; width:100%; height:470px; display:grid; grid-template-columns: 220px 64px 230px 56px 1fr; align-items:center;">
+          <svg class="mm-svg" viewBox="0 0 1176 470" preserveAspectRatio="none">
+            <path d="M 220 235 C 252 235, 252 56, 284 56" fill="none" stroke="#d4d0c7" stroke-width="2" />
+            <path d="M 220 235 C 252 235, 252 175, 284 175" fill="none" stroke="#d4d0c7" stroke-width="2" />
+            <path d="M 220 235 C 252 235, 252 295, 284 295" fill="none" stroke="#d4d0c7" stroke-width="2" />
+            <path d="M 220 235 C 252 235, 252 414, 284 414" fill="none" stroke="#fbb118" stroke-width="2.5" />
+            <path d="M 514 56 L 570 56" fill="none" stroke="#d4d0c7" stroke-width="1.8" />
+            <path d="M 514 175 L 570 175" fill="none" stroke="#d4d0c7" stroke-width="1.8" />
+            <path d="M 514 295 L 570 295" fill="none" stroke="#d4d0c7" stroke-width="1.8" />
+            <path d="M 514 414 L 570 414" fill="none" stroke="#fbb118" stroke-width="2.2" />
+            <circle cx="220" cy="235" r="5" fill="#fbb118" />
+            <circle cx="284" cy="56" r="4" fill="#000000" />
+            <circle cx="284" cy="175" r="4" fill="#000000" />
+            <circle cx="284" cy="295" r="4" fill="#000000" />
+            <circle cx="284" cy="414" r="4.5" fill="#fbb118" />
+          </svg>
+
+          <div class="mm-root" style="padding:24px 20px; z-index:2;">
+            <div class="mm-title" style="font-size:25px;">Từ Outfit<br />Đến Mùi<br />Hương</div>
+          </div>
+
+          <div></div>
+
+          <div style="display:flex; flex-direction:column; justify-content:space-between; height:456px; z-index:2;">
+            <div class="mm-branch" style="height:100px; display:flex; flex-direction:column; justify-content:center;">
+              <div class="label-xs" style="color:var(--black); margin-bottom:2px;">01 · Phần 1</div>
+              <strong style="font-size:17px;">Hướng dẫn mặc đẹp</strong>
+            </div>
+            <div class="mm-branch" style="height:100px; display:flex; flex-direction:column; justify-content:center;">
+              <div class="label-xs" style="color:var(--black); margin-bottom:2px;">02 · Phần 2</div>
+              <strong style="font-size:17px;">Chọn mùi hương theo outfit</strong>
+            </div>
+            <div class="mm-branch" style="height:100px; display:flex; flex-direction:column; justify-content:center;">
+              <div class="label-xs" style="color:var(--black); margin-bottom:2px;">03 · Phần 3</div>
+              <strong style="font-size:17px;">Hiểu về mùi hương</strong>
+            </div>
+            <div class="mm-branch is-dark" style="height:100px; display:flex; flex-direction:column; justify-content:center; border-left:3px solid var(--gold);">
+              <div class="label-xs" style="color:var(--gold); margin-bottom:2px;">04 · Phần 4 · Thực hành</div>
+              <strong style="font-size:17px; color:var(--ivory);">Tự pha nước hoa (DIY)</strong>
+            </div>
+          </div>
+
+          <div></div>
+
+          <div style="display:flex; flex-direction:column; justify-content:space-between; height:456px; z-index:2;">
+            <div class="mm-branch is-soft" style="height:100px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="chip">3 nguyên tắc phối đồ</span>
+              <span class="chip">Đi làm · Đi tiệc · Du lịch · Đi tập</span>
+              <span class="chip">Chỉnh theo vóc dáng</span>
+            </div>
+            <div class="mm-branch is-soft" style="height:100px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="chip">4 góc chọn mùi hương</span>
+              <span class="chip">Bảng tính cách 7 nhóm note</span>
+              <span class="chip">Ghép hương cho 4 dịp</span>
+            </div>
+            <div class="mm-branch is-soft" style="height:100px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="chip">Nồng độ EDP / EDT</span>
+              <span class="chip">Tháp 3 tầng · 12 nhóm hương</span>
+              <span class="chip">Cảm nhận &amp; Nguyên liệu</span>
+              <span class="chip">Xịt chuẩn &amp; Layering</span>
+            </div>
+            <div class="mm-branch" style="height:100px; border-color:var(--black); display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="chip chip-dark">5 bước pha &amp; Dụng cụ</span>
+              <span class="chip">4 Base theo phong cách</span>
+              <span class="chip">14 đơn hương để mix</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <div class="brand-lockup"><span>YaMe.vn</span><span class="brand-dot"></span><span>MBB</span></div>
+        <span class="page-num">03 / 22</span>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SLIDE 04 — PHẦN 1: 3 NGUYÊN TẮC PHỐI ĐỒ ĐƠN GIẢN (FULL-BODY OUTFITS)
+         ====================================================================== -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">Phần 1 · Hướng dẫn mặc đẹp: 3 nguyên tắc cơ bản</div>
+          <h2 class="h-display h-title">3 nguyên tắc phối đồ đơn giản</h2>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-3" style="flex:1; min-height:0;">
+          <div class="rule-card">
+            <div class="rule-photo-stage">
+              <img src="assets/slides/rule-603010.jpg" alt="Outfit minh họa quy tắc 60-30-10" />
+            </div>
+            <div class="rule-text">
+              <div class="label-xs" style="color:var(--black);">01 · Tỷ lệ màu</div>
+              <h3 style="margin:0 0 8px; font-size:17px;">Quy tắc 60 – 30 – 10</h3>
+              <div style="display:flex; height:7px; border-radius:999px; overflow:hidden; margin-bottom:9px;">
+                <span style="width:60%; background:#6c86a1;"></span>
+                <span style="width:30%; background:#d6d8db;"></span>
+                <span style="width:10%; background:#000000;"></span>
+              </div>
+              <ul class="mm-leaf-list" style="gap:4px;">
+                <li><strong>60%</strong> màu chính (jeans xanh)</li>
+                <li><strong>30%</strong> màu phụ (sơ mi sáng)</li>
+                <li><strong>10%</strong> màu nhấn (mũ, phụ kiện đen)</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="rule-card">
+            <div class="rule-photo-stage">
+              <img src="assets/slides/rule-accent.jpg" alt="Outfit minh họa chỉ một điểm nhấn" />
+            </div>
+            <div class="rule-text">
+              <div class="label-xs" style="color:var(--black);">02 · Tiêu điểm</div>
+              <h3 style="margin:0 0 8px; font-size:17px;">Chỉ một điểm nhấn</h3>
+              <ul class="mm-leaf-list" style="gap:5px;">
+                <li>Chọn <strong>1 món nổi bật</strong> (khóa kim loại, túi da hoặc giày sáng)</li>
+                <li>Các món còn lại giữ <strong>tối giản, đồng tông</strong> để tổng thể gọn và sang</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="rule-card">
+            <div class="rule-photo-stage">
+              <img src="assets/slides/rule-fit.jpg" alt="Outfit minh họa vừa vai chạm giày" />
+            </div>
+            <div class="rule-text">
+              <div class="label-xs" style="color:var(--black);">03 · Phom dáng</div>
+              <h3 style="margin:0 0 8px; font-size:17px;">Vừa vai, chạm giày</h3>
+              <ul class="mm-leaf-list" style="gap:5px;">
+                <li>Đường may <strong>vai áo đúng đầu vai</strong>, <strong>gấu quần vừa chạm giày</strong></li>
+                <li>Áo vừa người luôn gọn hơn áo rộng dư 1 size</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <div class="brand-lockup"><span>YaMe.vn</span><span class="brand-dot"></span><span>MBB</span></div>
+        <span class="page-num">04 / 22</span>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SLIDE 05 — DỊP 1: ĐI LÀM · ĐI HỌC (SINGLE FULL-BODY PHOTO)
+         ====================================================================== -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">Phần 1 · Hướng dẫn mặc đẹp: Đi làm · Đi học</div>
+          <h2 class="h-display h-title">Chuyên nghiệp, chỉn chu</h2>
+          <p class="subtitle">Một tông màu chủ đạo, phom vừa người.</p>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="split-portrait">
+          <div class="portrait-col">
+            <figure class="photo">
+              <img src="assets/slides/hero-work.jpg" alt="Outfit đi làm nam nữ" />
+              <span class="photo-tag">Đi làm · Nam &amp; Nữ</span>
+            </figure>
+          </div>
+
+          <div class="logic-flow">
+            <div class="flow-row">
+              <div class="flow-tag">Bối cảnh → Cần</div>
+              <div class="mm-branch is-soft" style="display:grid; grid-template-columns:1fr 24px 1fr; align-items:center; gap:10px;">
+                <ul class="mm-leaf-list">
+                  <li>Phòng kín, ngồi gần đồng nghiệp</li>
+                  <li>Mặc liên tục <strong>8–10 giờ</strong></li>
+                  <li>Cần tạo sự tin cậy</li>
+                </ul>
+                <div style="text-align:center; color:var(--gold); font-weight:700; font-size:16px;">→</div>
+                <ul class="mm-leaf-list">
+                  <li>Vải <strong>ít nhăn</strong>, đứng phom</li>
+                  <li>Tối đa <strong>3 màu</strong> trung tính</li>
+                  <li>Sơ vin gọn gàng</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flow-row">
+              <div class="flow-tag soft">Gợi ý YaMe</div>
+              <div class="grid-3" style="gap:10px;">
+                <div class="mm-branch" style="padding:13px 14px;">
+                  <div class="yame-card-top">
+                    <div class="label-xs" style="color:var(--gold);">Áo</div>
+                    <img class="yame-mini-icon" src="assets/slides/yame-icon.png" alt="YaMe" />
+                  </div>
+                  <strong style="font-size:13.5px; display:block; margin-bottom:3px;">Áo sáng màu FlexFit™</strong>
+                  <div style="font-size:12px; color:var(--grey-dark);">Áo dệt kim / polo / sơ mi trắng đứng phom, thoáng cả ngày.</div>
+                </div>
+                <div class="mm-branch" style="padding:13px 14px;">
+                  <div class="yame-card-top">
+                    <div class="label-xs" style="color:var(--gold);">Quần</div>
+                    <img class="yame-mini-icon" src="assets/slides/yame-icon.png" alt="YaMe" />
+                  </div>
+                  <strong style="font-size:13.5px; display:block; margin-bottom:3px;">Quần Easycare™ / Jeans</strong>
+                  <div style="font-size:12px; color:var(--grey-dark);">Ít nhăn, phom đứng, màu trung tính dễ phối.</div>
+                </div>
+                <div class="mm-branch" style="padding:13px 14px;">
+                  <div class="yame-card-top">
+                    <div class="label-xs" style="color:var(--gold);">Phụ kiện</div>
+                    <img class="yame-mini-icon" src="assets/slides/yame-icon.png" alt="YaMe" />
+                  </div>
+                  <strong style="font-size:13.5px; display:block; margin-bottom:3px;">Thắt lưng da vân Epi</strong>
+                  <div style="font-size:12px; color:var(--grey-dark);">Tông đen cùng màu giày để chốt tổng thể gọn.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flow-row" style="margin-top:auto;">
+              <div class="flow-tag soft">Theo vóc dáng</div>
+              <div class="grid-2" style="gap:10px;">
+                <div class="callout-gold"><strong>Người nhỏ:</strong> Quần và giày cùng tông để kéo dài tỷ lệ chân.</div>
+                <div class="callout-gold"><strong>Người đậm:</strong> Áo trơn, phom suông nhẹ, tránh họa tiết dày.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <div class="brand-lockup"><span>YaMe.vn</span><span class="brand-dot"></span><span>MBB</span></div>
+        <span class="page-num">05 / 22</span>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SLIDE 06 — DỊP 2: ĐI TIỆC (SINGLE FULL-BODY PHOTO)
+         ====================================================================== -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">Phần 1 · Hướng dẫn mặc đẹp: Đi tiệc</div>
+          <h2 class="h-display h-title">Cuốn hút, nổi bật</h2>
+          <p class="subtitle">Tông tối có chiều sâu, giữ duy nhất một điểm nhấn.</p>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="split-portrait">
+          <div class="portrait-col">
+            <figure class="photo">
+              <img src="assets/slides/hero-party.jpg" alt="Outfit đi tiệc nam nữ" />
+              <span class="photo-tag">Đi tiệc · Nam &amp; Nữ</span>
+            </figure>
+          </div>
+
+          <div class="logic-flow">
+            <div class="flow-row">
+              <div class="flow-tag">Bối cảnh → Cần</div>
+              <div class="mm-branch is-soft" style="display:grid; grid-template-columns:1fr 24px 1fr; align-items:center; gap:10px;">
+                <ul class="mm-leaf-list">
+                  <li>Buổi tối, ánh sáng ấm</li>
+                  <li>Vài tiếng, đông người</li>
+                  <li>Muốn tạo dấu ấn riêng</li>
+                </ul>
+                <div style="text-align:center; color:var(--gold); font-weight:700; font-size:16px;">→</div>
+                <ul class="mm-leaf-list">
+                  <li>Phom gọn, <strong>tông tối</strong> chủ đạo</li>
+                  <li>Chất liệu dệt có chiều sâu</li>
+                  <li><strong>1 điểm sáng</strong> kim loại</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flow-row">
+              <div class="flow-tag soft">Gợi ý YaMe</div>
+              <div class="grid-3" style="gap:10px;">
+                <div class="mm-branch" style="padding:13px 14px;">
+                  <div class="yame-card-top">
+                    <div class="label-xs" style="color:var(--gold);">Khoác ngoài</div>
+                    <img class="yame-mini-icon" src="assets/slides/yame-icon.png" alt="YaMe" />
+                  </div>
+                  <strong style="font-size:13.5px; display:block; margin-bottom:3px;">Áo khoác tối / Blazer</strong>
+                  <div style="font-size:12px; color:var(--grey-dark);">Chất liệu gân / dệt có chiều sâu, dựng vai gọn.</div>
+                </div>
+                <div class="mm-branch" style="padding:13px 14px;">
+                  <div class="yame-card-top">
+                    <div class="label-xs" style="color:var(--gold);">Áo trong</div>
+                    <img class="yame-mini-icon" src="assets/slides/yame-icon.png" alt="YaMe" />
+                  </div>
+                  <strong style="font-size:13.5px; display:block; margin-bottom:3px;">Polo dệt kim cổ V / Trơn</strong>
+                  <div style="font-size:12px; color:var(--grey-dark);">Tối giản, thoáng cổ, dễ phối trong áo khoác.</div>
+                </div>
+                <div class="mm-branch" style="padding:13px 14px;">
+                  <div class="yame-card-top">
+                    <div class="label-xs" style="color:var(--gold);">Quần</div>
+                    <img class="yame-mini-icon" src="assets/slides/yame-icon.png" alt="YaMe" />
+                  </div>
+                  <strong style="font-size:13.5px; display:block; margin-bottom:3px;">Quần đồng tông tối</strong>
+                  <div style="font-size:12px; color:var(--grey-dark);">Quần tây hoặc jeans đen/navy tạo tổng thể liền mạch.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flow-row" style="margin-top:auto;">
+              <div class="flow-tag soft">Theo vóc dáng</div>
+              <div class="grid-2" style="gap:10px;">
+                <div class="callout-gold"><strong>Người gầy:</strong> Áo khoác / blazer phom vừa giúp vai đầy đặn hơn.</div>
+                <div class="callout-gold"><strong>Người đậm:</strong> Cổ V, cài 1 nút áo khoác để tạo đường chữ V gọn.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <div class="brand-lockup"><span>YaMe.vn</span><span class="brand-dot"></span><span>MBB</span></div>
+        <span class="page-num">06 / 22</span>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SLIDE 07 — DỊP 3: ĐI DU LỊCH (SINGLE FULL-BODY PHOTO)
+         ====================================================================== -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">Phần 1 · Hướng dẫn mặc đẹp: Đi du lịch</div>
+          <h2 class="h-display h-title">Phóng khoáng, thoải mái</h2>
+          <p class="subtitle">Một bộ mặc linh hoạt từ sáng tới tối.</p>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="split-portrait">
+          <div class="portrait-col">
+            <figure class="photo">
+              <img src="assets/slides/hero-travel.jpg" alt="Outfit du lịch nam nữ" />
+              <span class="photo-tag">Du lịch · Nam &amp; Nữ</span>
+            </figure>
+          </div>
+
+          <div class="logic-flow">
+            <div class="flow-row">
+              <div class="flow-tag">Bối cảnh → Cần</div>
+              <div class="mm-branch is-soft" style="display:grid; grid-template-columns:1fr 24px 1fr; align-items:center; gap:10px;">
+                <ul class="mm-leaf-list">
+                  <li>Ngoài trời, nắng nóng ẩm</li>
+                  <li>Di chuyển nhiều điểm</li>
+                  <li>Mặc liên tục cả ngày</li>
+                </ul>
+                <div style="text-align:center; color:var(--gold); font-weight:700; font-size:16px;">→</div>
+                <ul class="mm-leaf-list">
+                  <li>Vải <strong>thoáng, ít nhăn</strong></li>
+                  <li>Giày êm, tiện đi bộ dài</li>
+                  <li>Màu trung tính dễ phối</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flow-row">
+              <div class="flow-tag soft">Gợi ý YaMe</div>
+              <div class="grid-3" style="gap:10px;">
+                <div class="mm-branch" style="padding:13px 14px;">
+                  <div class="yame-card-top">
+                    <div class="label-xs" style="color:var(--gold);">Áo</div>
+                    <img class="yame-mini-icon" src="assets/slides/yame-icon.png" alt="YaMe" />
+                  </div>
+                  <strong style="font-size:13.5px; display:block; margin-bottom:3px;">Sơ mi / Áo thun FlexFit™</strong>
+                  <div style="font-size:12px; color:var(--grey-dark);">Chất thoáng nhẹ, tông kem hoặc nâu đất dễ lên ảnh.</div>
+                </div>
+                <div class="mm-branch" style="padding:13px 14px;">
+                  <div class="yame-card-top">
+                    <div class="label-xs" style="color:var(--gold);">Quần</div>
+                    <img class="yame-mini-icon" src="assets/slides/yame-icon.png" alt="YaMe" />
+                  </div>
+                  <strong style="font-size:13.5px; display:block; margin-bottom:3px;">Quần short / Jeans sáng</strong>
+                  <div style="font-size:12px; color:var(--grey-dark);">Thoải mái vận động, dễ xoay vòng nhiều kiểu áo.</div>
+                </div>
+                <div class="mm-branch" style="padding:13px 14px;">
+                  <div class="yame-card-top">
+                    <div class="label-xs" style="color:var(--gold);">Giày &amp; Túi</div>
+                    <img class="yame-mini-icon" src="assets/slides/yame-icon.png" alt="YaMe" />
+                  </div>
+                  <strong style="font-size:13.5px; display:block; margin-bottom:3px;">Giày êm · Túi đeo gọn</strong>
+                  <div style="font-size:12px; color:var(--grey-dark);">Xỏ nhanh, êm chân và tiện mang đồ cá nhân cả ngày.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flow-row" style="margin-top:auto;">
+              <div class="flow-tag soft">Theo vóc dáng</div>
+              <div class="grid-2" style="gap:10px;">
+                <div class="callout-gold"><strong>Người thấp:</strong> Sơ vin nhẹ vạt trước, quần vừa chạm giày.</div>
+                <div class="callout-gold"><strong>Người cao:</strong> Thoải mái chọn phom rộng nhẹ phóng khoáng.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <div class="brand-lockup"><span>YaMe.vn</span><span class="brand-dot"></span><span>MBB</span></div>
+        <span class="page-num">07 / 22</span>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SLIDE 08 — DỊP 4: ĐI TẬP (SINGLE FULL-BODY ATHLETIC SHORT PHOTO)
+         ====================================================================== -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">Phần 1 · Hướng dẫn mặc đẹp: Đi tập</div>
+          <h2 class="h-display h-title">Sảng khoái, năng động</h2>
+          <p class="subtitle">Nhanh khô, thoát ẩm, ít chi tiết thừa.</p>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="split-portrait">
+          <div class="portrait-col">
+            <figure class="photo">
+              <img src="assets/slides/hero-sport.jpg" alt="Outfit đi tập quần short thể thao nam nữ" />
+              <span class="photo-tag">Đi tập</span>
+            </figure>
+          </div>
+
+          <div class="logic-flow">
+            <div class="flow-row">
+              <div class="flow-tag">Bối cảnh → Cần</div>
+              <div class="mm-branch is-soft" style="display:grid; grid-template-columns:1fr 24px 1fr; align-items:center; gap:10px;">
+                <ul class="mm-leaf-list">
+                  <li>Vận động liên tục</li>
+                  <li>Đổ mồ hôi, thân nhiệt cao</li>
+                  <li>Cần nhẹ người, thoáng</li>
+                </ul>
+                <div style="text-align:center; color:var(--gold); font-weight:700; font-size:16px;">→</div>
+                <ul class="mm-leaf-list">
+                  <li><strong>Thoát ẩm</strong>, tránh cotton dày</li>
+                  <li>Co giãn theo chuyển động</li>
+                  <li>Gọn gàng, không vướng</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flow-row">
+              <div class="flow-tag soft">Gợi ý YaMe</div>
+              <div class="grid-3" style="gap:10px;">
+                <div class="mm-branch" style="padding:13px 14px;">
+                  <div class="yame-card-top">
+                    <div class="label-xs" style="color:var(--gold);">Áo</div>
+                    <img class="yame-mini-icon" src="assets/slides/yame-icon.png" alt="YaMe" />
+                  </div>
+                  <strong style="font-size:13.5px; display:block; margin-bottom:3px;">Áo thun / Tank Ultra Thin</strong>
+                  <div style="font-size:12px; color:var(--grey-dark);">Siêu nhẹ, thoáng khí, khô nhanh khi ra mồ hôi.</div>
+                </div>
+                <div class="mm-branch" style="padding:13px 14px;">
+                  <div class="yame-card-top">
+                    <div class="label-xs" style="color:var(--gold);">Quần</div>
+                    <img class="yame-mini-icon" src="assets/slides/yame-icon.png" alt="YaMe" />
+                  </div>
+                  <strong style="font-size:13.5px; display:block; margin-bottom:3px;">Quần short thể thao</strong>
+                  <div style="font-size:12px; color:var(--grey-dark);">Tông đen / xám tối giản, rộng thoáng khi vận động.</div>
+                </div>
+                <div class="mm-branch" style="padding:13px 14px;">
+                  <div class="yame-card-top">
+                    <div class="label-xs" style="color:var(--gold);">Phụ kiện</div>
+                    <img class="yame-mini-icon" src="assets/slides/yame-icon.png" alt="YaMe" />
+                  </div>
+                  <strong style="font-size:13.5px; display:block; margin-bottom:3px;">Vớ thể thao &amp; Giày êm</strong>
+                  <div style="font-size:12px; color:var(--grey-dark);">Đệm êm, thấm hút tốt bảo vệ bàn chân.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flow-row" style="margin-top:auto;">
+              <div class="flow-tag soft">Theo vóc dáng</div>
+              <div class="grid-2" style="gap:10px;">
+                <div class="callout-gold"><strong>Người gầy:</strong> Chọn áo thun thể thao phom rộng thay tank top.</div>
+                <div class="callout-gold"><strong>Người đậm:</strong> Tông màu tối, quần short dài ngang gối.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <div class="brand-lockup"><span>YaMe.vn</span><span class="brand-dot"></span><span>MBB</span></div>
+        <span class="page-num">08 / 22</span>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SLIDE 09 — PHẦN 2: 4 GÓC CHỌN MÙI HƯƠNG HỢP OUTFIT
+         ====================================================================== -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">Phần 2 · Chọn mùi hương theo outfit: 4 góc nhìn</div>
+          <h2 class="h-display h-title">4 góc chọn mùi hương hợp outfit</h2>
+        </div>
+      </div>
+
+      <div class="slide-body" style="justify-content:center;">
+        <div style="position:relative; width:100%; height:440px; display:grid; grid-template-columns: 1fr 260px 1fr; align-items:center; gap:24px;">
+          <svg class="mm-svg" viewBox="0 0 1176 440" preserveAspectRatio="none">
+            <path d="M 480 220 C 440 220, 440 105, 420 105" fill="none" stroke="#fbb118" stroke-width="2" />
+            <path d="M 480 220 C 440 220, 440 335, 420 335" fill="none" stroke="#fbb118" stroke-width="2" />
+            <path d="M 696 220 C 736 220, 736 105, 756 105" fill="none" stroke="#fbb118" stroke-width="2" />
+            <path d="M 696 220 C 736 220, 736 335, 756 335" fill="none" stroke="#fbb118" stroke-width="2" />
+            <circle cx="420" cy="105" r="4" fill="#000000" />
+            <circle cx="420" cy="335" r="4" fill="#000000" />
+            <circle cx="756" cy="105" r="4" fill="#000000" />
+            <circle cx="756" cy="335" r="4" fill="#000000" />
+          </svg>
+
+          <div style="display:flex; flex-direction:column; gap:28px; z-index:2;">
+            <div class="mm-branch" style="padding:18px 20px;">
+              <div class="label-xs" style="color:var(--black);">01 · Thời gian</div>
+              <h3 style="margin:0 0 8px; font-size:19px;">Giữ mùi bao lâu?</h3>
+              <ul class="mm-leaf-list">
+                <li><strong>Ngắn (2–4h)</strong> vs <strong>Cả ngày (8–10h)</strong></li>
+                <li>Lớp hương đầu, giữa, cuối chuyển ra sao</li>
+              </ul>
+            </div>
+            <div class="mm-branch" style="padding:18px 20px;">
+              <div class="label-xs" style="color:var(--black);">03 · Trang phục</div>
+              <h3 style="margin:0 0 8px; font-size:19px;">Chất liệu, màu gì?</h3>
+              <ul class="mm-leaf-list">
+                <li><strong>Sáng &amp; thoáng:</strong> cam chanh, nước, xanh</li>
+                <li><strong>Tối &amp; dày:</strong> gỗ, khoáng, hổ phách</li>
+              </ul>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:2;">
+            <div style="width:70px; height:22px; background:var(--gold); border-radius:4px 4px 0 0;"></div>
+            <div style="width:38px; height:16px; background:var(--black);"></div>
+            <div style="width:205px; height:250px; background:var(--black); border-radius:14px; display:flex; align-items:center; justify-content:center; padding:20px;">
+              <div style="background:var(--ivory); width:100%; padding:22px 12px 26px; text-align:center; border-radius:4px;">
+                <img src="assets/slides/yame-icon.png" alt="YaMe" style="width:26px; height:26px; margin:0 auto 10px; display:block;" />
+                <div style="font-family:var(--font-display); font-size:24px; font-weight:300; text-transform:uppercase; letter-spacing:0.05em; line-height:1.18;">Mùi hương<br />của bạn</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:28px; z-index:2;">
+            <div class="mm-branch" style="padding:18px 20px;">
+              <div class="label-xs" style="color:var(--black);">02 · Không gian</div>
+              <h3 style="margin:0 0 8px; font-size:19px;">Ở đâu, gần ai?</h3>
+              <ul class="mm-leaf-list">
+                <li><strong>Phòng kín / đông người:</strong> mùi khô, tỏa vừa</li>
+                <li><strong>Ngoài trời / nắng:</strong> tươi mát, tránh ngọt gắt</li>
+              </ul>
+            </div>
+            <div class="mm-branch" style="padding:18px 20px;">
+              <div class="label-xs" style="color:var(--black);">04 · Cảm xúc</div>
+              <h3 style="margin:0 0 8px; font-size:19px;">Muốn được nhìn ra sao?</h3>
+              <ul class="mm-leaf-list">
+                <li><strong>Đáng tin</strong> (Đi làm) · <strong>Lịch lãm</strong> (Đi tiệc)</li>
+                <li><strong>Thư thái</strong> (Du lịch) · <strong>Năng lượng</strong> (Đi tập)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <div class="brand-lockup"><span>YaMe.vn</span><span class="brand-dot"></span><span>MBB</span></div>
+        <span class="page-num">09 / 22</span>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SLIDE 10 — BẢNG NHÓM NOTE
+         ====================================================================== -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">Phần 2 · Chọn mùi hương theo outfit: Tính cách 7 nhóm note</div>
+          <h2 class="h-display h-title">Mỗi nhóm note “cư xử” khác nhau</h2>
+        </div>
+        <div style="display:flex; align-items:center; gap:18px; font-size:12px; color:var(--grey-dark);">
+          <span style="display:inline-flex; align-items:center; gap:6px;"><span class="dot-solid"></span> Hợp nhất</span>
+          <span style="display:inline-flex; align-items:center; gap:6px;"><span class="dot-outline"></span> Dùng làm nền, liều thấp</span>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <table class="yame-table is-compact">
+          <thead>
+            <tr>
+              <th style="width:34%;">Nhóm note</th>
+              <th style="width:28%;">Cảm giác · đặc tính</th>
+              <th class="center" style="width:9.5%;">Đi làm</th>
+              <th class="center" style="width:9.5%;">Đi tiệc</th>
+              <th class="center" style="width:9.5%;">Du lịch</th>
+              <th class="center" style="width:9.5%;">Đi tập</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-strong"><div class="note-cell"><img class="note-thumb" src="assets/slides/note-citrus.jpg" alt="Cam chanh" /><span>Cam chanh (bergamot, bưởi, cam)</span></div></td>
+              <td>Tươi, sạch · bay nhanh, mở đầu</td>
+              <td class="center"><span class="dot-solid"></span></td>
+              <td class="center"><span class="dot-solid"></span></td>
+              <td class="center"><span class="dot-solid"></span></td>
+              <td class="center"></td>
+            </tr>
+            <tr>
+              <td class="col-strong"><div class="note-cell"><img class="note-thumb" src="assets/slides/note-spicy.jpg" alt="Cay" /><span>Cay (tiêu, tiêu hồng)</span></div></td>
+              <td>Sắc sảo · điểm nhấn ấm, không ngọt</td>
+              <td class="center"><span class="dot-solid"></span></td>
+              <td class="center"></td>
+              <td class="center"><span class="dot-solid"></span></td>
+              <td class="center"></td>
+            </tr>
+            <tr>
+              <td class="col-strong"><div class="note-cell"><img class="note-thumb" src="assets/slides/note-wood.jpg" alt="Gỗ" /><span>Gỗ (tuyết tùng, vetiver, patchouli)</span></div></td>
+              <td>Vững vàng · làm nền, giữ mùi lâu</td>
+              <td class="center"><span class="dot-solid"></span></td>
+              <td class="center"><span class="dot-solid"></span></td>
+              <td class="center"><span class="dot-outline"></span></td>
+              <td class="center"><span class="dot-outline"></span></td>
+            </tr>
+            <tr>
+              <td class="col-strong"><div class="note-cell"><img class="note-thumb" src="assets/slides/note-mineral.jpg" alt="Khoáng muối" /><span>Khoáng, muối (đá lửa, accord muối)</span></div></td>
+              <td>Hiện đại · khô, sạch, không ngọt</td>
+              <td class="center"></td>
+              <td class="center"><span class="dot-solid"></span></td>
+              <td class="center"></td>
+              <td class="center"><span class="dot-solid"></span></td>
+            </tr>
+            <tr>
+              <td class="col-strong"><div class="note-cell"><img class="note-thumb" src="assets/slides/note-aquatic.jpg" alt="Nước xanh" /><span>Nước, xanh (accord nước, lá thông, rong biển)</span></div></td>
+              <td>Thư thái · mát, tỏa nhẹ</td>
+              <td class="center"></td>
+              <td class="center"></td>
+              <td class="center"><span class="dot-solid"></span></td>
+              <td class="center"><span class="dot-solid"></span></td>
+            </tr>
+            <tr>
+              <td class="col-strong"><div class="note-cell"><img class="note-thumb" src="assets/slides/note-amber.jpg" alt="Ambroxan nhựa thơm" /><span>Ambroxan, nhựa thơm (ambroxan, benzoin)</span></div></td>
+              <td>Cuốn hút nhẹ · bám da, lưu lâu</td>
+              <td class="center"><span class="dot-solid"></span></td>
+              <td class="center"><span class="dot-solid"></span></td>
+              <td class="center"></td>
+              <td class="center"></td>
+            </tr>
+            <tr>
+              <td class="col-strong"><div class="note-cell"><img class="note-thumb" src="assets/slides/note-sweet.jpg" alt="Ngọt ấm" /><span>Ngọt, ấm (vanilla, praline)</span></div></td>
+              <td>Ấm áp · đậm, dễ gắt khi trời nóng</td>
+              <td class="center"></td>
+              <td class="center"><span class="dot-outline"></span></td>
+              <td class="center"></td>
+              <td class="center"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="slide-footer">
+        <div class="brand-lockup"><span>YaMe.vn</span><span class="brand-dot"></span><span>MBB</span></div>
+        <span class="page-num">10 / 22</span>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SLIDE 11 — GHÉP HƯƠNG: ĐI LÀM
+         ====================================================================== -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">Phần 2 · Chọn mùi hương theo outfit: Đi làm</div>
+          <h2 class="h-display h-title">Tươi – Cay nhẹ – Gỗ</h2>
+        </div>
+        <span class="chip chip-dark">Base: Dior Sauvage</span>
+      </div>
+
+      <div class="slide-body">
+        <div class="split-portrait">
+          <div class="portrait-col">
+            <figure class="photo">
+              <img src="assets/slides/scent-work.jpg" alt="Nhóm hương Đi làm: cam bergamot, tiêu, gỗ tuyết tùng" />
+              <span class="photo-tag">Tươi · Cay nhẹ · Gỗ</span>
+            </figure>
+            <div class="card" style="padding:10px 14px; font-size:12.5px; color:var(--grey-dark);">
+              Áo trắng, quần gọn · Phòng máy lạnh kín 8–10 tiếng.
+            </div>
+          </div>
+
+          <div class="logic-flow">
+            <div class="flow-row">
+              <div class="flow-tag">Nốt chủ đạo</div>
+              <div class="mm-branch" style="padding:14px 16px;">
+                <ul class="mm-leaf-list" style="gap:8px;">
+                  <li><strong>Cam bergamot</strong> → Sạch như áo vừa ủi, gọn ngay lúc bước vào</li>
+                  <li><strong>Tiêu</strong> → Cay nhẹ, sắc sảo, chỉn chu</li>
+                  <li><strong>Ambroxan &amp; gỗ</strong> → Giữ mùi ổn định cả ngày, tạo cảm giác đáng tin</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flow-row">
+              <div class="flow-tag soft">Vì sao hợp?</div>
+              <div class="grid-2" style="gap:10px;">
+                <div class="mm-branch is-soft" style="padding:11px 14px;">
+                  <div class="label-xs" style="color:var(--black);">Thời gian</div>
+                  <div style="font-size:12.5px; color:var(--grey-dark);">8–10h: cam chanh mở sáng, gỗ giữ tới cuối giờ.</div>
+                </div>
+                <div class="mm-branch is-soft" style="padding:11px 14px;">
+                  <div class="label-xs" style="color:var(--black);">Không gian</div>
+                  <div style="font-size:12.5px; color:var(--grey-dark);">Phòng kín: mùi khô, tỏa vừa, lịch sự khi đứng gần.</div>
+                </div>
+                <div class="mm-branch is-soft" style="padding:11px 14px;">
+                  <div class="label-xs" style="color:var(--black);">Trang phục</div>
+                  <div style="font-size:12.5px; color:var(--grey-dark);">Áo sáng, quần gọn → hợp note sạch, thẳng.</div>
+                </div>
+                <div class="mm-branch is-soft" style="padding:11px 14px;">
+                  <div class="label-xs" style="color:var(--black);">Cảm xúc</div>
+                  <div style="font-size:12.5px; color:var(--grey-dark);">Đáng tin cậy: gỗ &amp; tiêu tạo vẻ vững vàng.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="callout-dark" style="margin-top:auto;">
+              <strong>Base gồm:</strong> cam bergamot, tiêu Tứ Xuyên, ambroxan, nhựa elemi, gỗ &nbsp;|&nbsp; <strong>Tránh:</strong> mùi ngọt đậm, vanilla nặng trong phòng kín.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <div class="brand-lockup"><span>YaMe.vn</span><span class="brand-dot"></span><span>MBB</span></div>
+        <span class="page-num">11 / 22</span>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SLIDE 12 — GHÉP HƯƠNG: ĐI TIỆC
+         ====================================================================== -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">Phần 2 · Chọn mùi hương theo outfit: Đi tiệc</div>
+          <h2 class="h-display h-title">Gỗ – Khoáng, Cam đắng</h2>
+        </div>
+        <span class="chip chip-dark">Base: Terre d’Hermès</span>
+      </div>
+
+      <div class="slide-body">
+        <div class="split-portrait">
+          <div class="portrait-col">
+            <figure class="photo">
+              <img src="assets/slides/scent-party.jpg" alt="Nhóm hương Đi tiệc: gỗ, đá lửa khoáng, cam đắng, benzoin" />
+              <span class="photo-tag">Gỗ · Khoáng · Cam đắng</span>
+            </figure>
+            <div class="card" style="padding:10px 14px; font-size:12.5px; color:var(--grey-dark);">
+              Đồ tông tối, phom gọn · Buổi tối, đông người, phòng kín.
+            </div>
+          </div>
+
+          <div class="logic-flow">
+            <div class="flow-row">
+              <div class="flow-tag">Nốt chủ đạo</div>
+              <div class="mm-branch" style="padding:14px 16px;">
+                <ul class="mm-leaf-list" style="gap:7px;">
+                  <li><strong>Bưởi, cam</strong> → Lấp lánh phút đầu, như ly champagne mở màn</li>
+                  <li><strong>Khoáng (đá lửa)</strong> → Khô, hiện đại — tạo dấu ấn giữa đám đông</li>
+                  <li><strong>Tuyết tùng, vetiver</strong> → Tạo chiều sâu, khớp tông tối trang phục</li>
+                  <li><strong>Benzoin</strong> → Ấm nhẹ ở nền, bám bền suốt buổi tối</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flow-row">
+              <div class="flow-tag soft">Vì sao hợp?</div>
+              <div class="grid-2" style="gap:10px;">
+                <div class="mm-branch is-soft" style="padding:11px 14px;">
+                  <div class="label-xs" style="color:var(--black);">Thời gian</div>
+                  <div style="font-size:12.5px; color:var(--grey-dark);">Tiệc nhiều giờ: nền gỗ, khoáng, benzoin bám rất lâu.</div>
+                </div>
+                <div class="mm-branch is-soft" style="padding:11px 14px;">
+                  <div class="label-xs" style="color:var(--black);">Không gian</div>
+                  <div style="font-size:12.5px; color:var(--grey-dark);">Đông người: tone khô nổi bật mà không cần tỏa gắt.</div>
+                </div>
+                <div class="mm-branch is-soft" style="padding:11px 14px;">
+                  <div class="label-xs" style="color:var(--black);">Trang phục</div>
+                  <div style="font-size:12.5px; color:var(--grey-dark);">Đồ tối màu: gỗ &amp; vetiver tăng chiều sâu sang trọng.</div>
+                </div>
+                <div class="mm-branch is-soft" style="padding:11px 14px;">
+                  <div class="label-xs" style="color:var(--black);">Cảm xúc</div>
+                  <div style="font-size:12.5px; color:var(--grey-dark);">Lịch lãm, khác biệt: nốt khoáng tách khỏi mùi ngọt.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="callout-dark" style="margin-top:auto;">
+              <strong>Base gồm:</strong> tuyết tùng, bưởi, đá lửa, vetiver, patchouli, benzoin &nbsp;|&nbsp; <strong>Tránh:</strong> mùi quá ngọt, quá nồng nơi đông người.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <div class="brand-lockup"><span>YaMe.vn</span><span class="brand-dot"></span><span>MBB</span></div>
+        <span class="page-num">12 / 22</span>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SLIDE 13 — GHÉP HƯƠNG: ĐI DU LỊCH
+         ====================================================================== -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">Phần 2 · Chọn mùi hương theo outfit: Đi du lịch</div>
+          <h2 class="h-display h-title">Gỗ – Nước, Cây cỏ</h2>
+        </div>
+        <span class="chip chip-dark">Base: When the Rain Stops</span>
+      </div>
+
+      <div class="slide-body">
+        <div class="split-portrait">
+          <div class="portrait-col">
+            <figure class="photo">
+              <img src="assets/slides/scent-travel.jpg" alt="Nhóm hương Du lịch: accord nước mưa, lá thông, rêu, bergamot" />
+              <span class="photo-tag">Gỗ · Nước · Cây cỏ</span>
+            </figure>
+            <div class="card" style="padding:10px 14px; font-size:12.5px; color:var(--grey-dark);">
+              Tông trung tính, thoáng nhẹ · Ngoài trời, nắng, di chuyển dài.
+            </div>
+          </div>
+
+          <div class="logic-flow">
+            <div class="flow-row">
+              <div class="flow-tag">Nốt chủ đạo</div>
+              <div class="mm-branch" style="padding:14px 16px;">
+                <ul class="mm-leaf-list" style="gap:7px;">
+                  <li><strong>Bergamot, tiêu hồng</strong> → Tươi, hơi cay nhẹ, mở đầu ngày khám phá</li>
+                  <li><strong>Accord nước</strong> → Mát như không khí sau mưa, dễ chịu khi nóng ẩm</li>
+                  <li><strong>Lá thông, rêu</strong> → Hơi thở rừng núi, hợp tinh thần đi xa</li>
+                  <li><strong>Patchouli</strong> → Nền gỗ ấm nhẹ, giữ mùi qua chặng đường dài</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flow-row">
+              <div class="flow-tag soft">Vì sao hợp?</div>
+              <div class="grid-2" style="gap:10px;">
+                <div class="mm-branch is-soft" style="padding:11px 14px;">
+                  <div class="label-xs" style="color:var(--black);">Thời gian</div>
+                  <div style="font-size:12.5px; color:var(--grey-dark);">Cả ngày ngoài trời: note tươi nhẹ, rêu &amp; patchouli giữ nền.</div>
+                </div>
+                <div class="mm-branch is-soft" style="padding:11px 14px;">
+                  <div class="label-xs" style="color:var(--black);">Không gian</div>
+                  <div style="font-size:12.5px; color:var(--grey-dark);">Nắng làm mùi tỏa mạnh; trên xe, máy bay cần tỏa thấp.</div>
+                </div>
+                <div class="mm-branch is-soft" style="padding:11px 14px;">
+                  <div class="label-xs" style="color:var(--black);">Trang phục</div>
+                  <div style="font-size:12.5px; color:var(--grey-dark);">Đồ sáng, thoáng: note nước &amp; cây cỏ cùng cảm giác mát.</div>
+                </div>
+                <div class="mm-branch is-soft" style="padding:11px 14px;">
+                  <div class="label-xs" style="color:var(--black);">Cảm xúc</div>
+                  <div style="font-size:12.5px; color:var(--grey-dark);">Thả lỏng, khám phá: mùi mưa &amp; rừng thông gợi ký ức.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="callout-dark" style="margin-top:auto;">
+              <strong>Base gồm:</strong> woody aquatic — bergamot, tiêu hồng, accord nước, lá thông, patchouli, rêu &nbsp;|&nbsp; <strong>Tránh:</strong> mùi ngọt đậm, gặp nắng dễ gắt.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <div class="brand-lockup"><span>YaMe.vn</span><span class="brand-dot"></span><span>MBB</span></div>
+        <span class="page-num">13 / 22</span>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SLIDE 14 — GHÉP HƯƠNG: ĐI TẬP
+         ====================================================================== -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">Phần 2 · Chọn mùi hương theo outfit: Đi tập</div>
+          <h2 class="h-display h-title">Biển – Muối khoáng</h2>
+        </div>
+        <span class="chip chip-dark">Base: Le Sel d’Issey</span>
+      </div>
+
+      <div class="slide-body">
+        <div class="split-portrait">
+          <div class="portrait-col">
+            <figure class="photo">
+              <img src="assets/slides/scent-sport.jpg" alt="Nhóm hương Đi tập: muối biển, rong biển, rêu sồi, gỗ" />
+              <span class="photo-tag">Biển · Muối khoáng</span>
+            </figure>
+            <div class="card" style="padding:10px 14px; font-size:12.5px; color:var(--grey-dark);">
+              Áo thoáng nhẹ, quần short thể thao · Vận động, thân nhiệt cao.
+            </div>
+          </div>
+
+          <div class="logic-flow">
+            <div class="flow-row">
+              <div class="flow-tag">Nốt chủ đạo</div>
+              <div class="mm-branch" style="padding:14px 16px;">
+                <ul class="mm-leaf-list" style="gap:8px;">
+                  <li><strong>Accord muối</strong> → Gần mùi da sau vận động, hòa tự nhiên vào mồ hôi</li>
+                  <li><strong>Rong biển</strong> → Hơi thở biển sảng khoái, giàu năng lượng</li>
+                  <li><strong>Rêu sồi, tuyết tùng</strong> → Nền khô, sạch — giữ mùi không bay quá nhanh</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flow-row">
+              <div class="flow-tag soft">Vì sao hợp?</div>
+              <div class="grid-2" style="gap:10px;">
+                <div class="mm-branch is-soft" style="padding:11px 14px;">
+                  <div class="label-xs" style="color:var(--black);">Cơ thể</div>
+                  <div style="font-size:12.5px; color:var(--grey-dark);">Thân nhiệt cao làm mùi tỏa mạnh → chọn note nhẹ, khô.</div>
+                </div>
+                <div class="mm-branch is-soft" style="padding:11px 14px;">
+                  <div class="label-xs" style="color:var(--black);">Không gian</div>
+                  <div style="font-size:12.5px; color:var(--grey-dark);">Phòng tập kín, đông người: mùi mát lành, không ngột.</div>
+                </div>
+                <div class="mm-branch is-soft" style="padding:11px 14px;">
+                  <div class="label-xs" style="color:var(--black);">Trang phục</div>
+                  <div style="font-size:12.5px; color:var(--grey-dark);">Đồ tập tối giản, nhanh khô → khớp khoáng &amp; muối sạch.</div>
+                </div>
+                <div class="mm-branch is-soft" style="padding:11px 14px;">
+                  <div class="label-xs" style="color:var(--black);">Cảm xúc</div>
+                  <div style="font-size:12.5px; color:var(--grey-dark);">Năng lượng: hương biển gợi gió, nước và chuyển động.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="callout-dark" style="margin-top:auto;">
+              <strong>Base gồm:</strong> marine woody — accord muối, rong biển, rêu sồi, tuyết tùng &nbsp;|&nbsp; <strong>Tránh:</strong> hoa đậm, gỗ nặng, mùi ngọt khi đang thở mạnh.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <div class="brand-lockup"><span>YaMe.vn</span><span class="brand-dot"></span><span>MBB</span></div>
+        <span class="page-num">14 / 22</span>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SLIDE 15 — PHẦN 3: BẢN CHẤT & NỒNG ĐỘ NƯỚC HOA
+         ====================================================================== -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">Phần 3 · Hiểu về mùi hương: Bản chất &amp; Nồng độ</div>
+          <h2 class="h-display h-title">Bản chất &amp; Nồng độ nước hoa</h2>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div style="display:grid; grid-template-columns: 410px 1fr; gap: 26px; flex:1; min-height:0;">
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="mm-branch is-soft" style="padding:18px 20px;">
+              <div class="label-xs">Nước hoa là gì?</div>
+              <div style="font-size:14.5px; font-weight:600; margin-bottom:10px; line-height:1.45;">
+                Nghệ thuật kết hợp nguyên liệu hương tạo cảm xúc &amp; dấu ấn cá nhân cho cả nam lẫn nữ.
+              </div>
+              <ul class="mm-leaf-list">
+                <li><strong>“Per fumum” (Latin):</strong> qua làn khói (nghi lễ cổ đại)</li>
+                <li><strong>Như bản hòa tấu:</strong> các nốt hương biến chuyển theo thời gian</li>
+              </ul>
+            </div>
+
+            <div class="card-dark" style="margin-top:auto; padding:18px 20px; border-left:3px solid var(--gold);">
+              <div class="label-xs" style="color:var(--gold);">Ghi nhớ nhanh</div>
+              <ul class="mm-leaf-list" style="margin-top:8px;">
+                <li style="color:#d7d5cf;"><strong style="color:var(--ivory);">Tinh dầu càng cao</strong> → mùi càng đậm &amp; lưu càng lâu</li>
+                <li style="color:#d7d5cf;"><strong style="color:var(--ivory);">EDP &amp; EDT</strong> là 2 dòng phổ biến nhất hằng ngày</li>
+                <li style="color:#d7d5cf;"><strong style="color:var(--ivory);">Mist / Splash</strong> nhẹ, dùng xịt bổ sung trong ngày</li>
+              </ul>
+            </div>
+          </div>
+
+          <div>
+            <table class="yame-table">
+              <thead>
+                <tr>
+                  <th>Phân loại</th>
+                  <th class="center">Nồng độ tinh dầu</th>
+                  <th class="center">Thời gian lưu hương</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="col-strong">Parfum (Extrait)</td><td class="center">25 – 40%</td><td class="center">8 – 12 giờ</td></tr>
+                <tr class="row-highlight"><td class="col-strong">Eau de Parfum (EDP) ★</td><td class="center"><strong>12 – 25%</strong></td><td class="center"><strong>4 – 8 giờ</strong></td></tr>
+                <tr class="row-highlight"><td class="col-strong">Eau de Toilette (EDT) ★</td><td class="center"><strong>8 – 12%</strong></td><td class="center"><strong>3 – 4 giờ</strong></td></tr>
+                <tr><td class="col-strong">Eau de Cologne (EDC)</td><td class="center">5 – 8%</td><td class="center">2 – 3 giờ</td></tr>
+                <tr><td class="col-strong">Mist / Body Spray</td><td class="center">3 – 7%</td><td class="center">1 – 2 giờ</td></tr>
+                <tr><td class="col-strong">Splash</td><td class="center">1 – 3%</td><td class="center">Dưới 1 giờ</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <div class="brand-lockup"><span>YaMe.vn</span><span class="brand-dot"></span><span>MBB</span></div>
+        <span class="page-num">15 / 22</span>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SLIDE 16 — THÁP MÙI HƯƠNG & 12 NHÓM HƯƠNG
+         ====================================================================== -->
+    <section class="slide">
+      <div class="slide-header" style="margin-bottom:14px;">
+        <div>
+          <div class="eyebrow">Phần 3 · Hiểu về mùi hương: 3 tầng &amp; 12 nhóm hương</div>
+          <h2 class="h-display h-title-sm">3 tầng hương &amp; 12 nhóm hương phổ biến</h2>
+        </div>
+        <div style="font-size:11.5px; color:var(--grey-dark); max-width:340px; text-align:right;">
+          *Vị trí phổ biến; tùy công thức, một nhóm hương có thể xuất hiện ở tầng khác.
+        </div>
+      </div>
+
+      <div class="slide-body" style="justify-content:center;">
+        <div style="position:relative; width:100%; height:490px; display:grid; grid-template-columns: 195px 34px 1fr; align-items:stretch;">
+          <svg class="mm-svg" viewBox="0 0 1176 490" preserveAspectRatio="none">
+            <path d="M 195 78 L 229 78" stroke="#d4d0c7" stroke-width="2" />
+            <path d="M 195 245 L 229 245" stroke="#d4d0c7" stroke-width="2" />
+            <path d="M 195 412 L 229 412" stroke="#fbb118" stroke-width="2.2" />
+            <line x1="212" y1="78" x2="212" y2="412" stroke="#d4d0c7" stroke-width="1.5" stroke-dasharray="3 3" />
+            <circle cx="229" cy="78" r="3.5" fill="#000000" />
+            <circle cx="229" cy="245" r="3.5" fill="#000000" />
+            <circle cx="229" cy="412" r="4" fill="#fbb118" />
+          </svg>
+
+          <div style="display:flex; flex-direction:column; gap:12px; z-index:2;">
+            <div class="mm-branch" style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+              <div style="font-family:var(--font-display); font-size:22px; text-transform:uppercase; font-weight:300;">Top Notes</div>
+              <div style="font-size:11.5px; font-weight:600; color:var(--black); margin:2px 0;">0 – 10 phút</div>
+              <div style="font-size:11.5px; color:var(--grey-dark);">Ấn tượng đầu, bay nhanh</div>
+            </div>
+            <div class="mm-branch is-soft" style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+              <div style="font-family:var(--font-display); font-size:22px; text-transform:uppercase; font-weight:300;">Heart Notes</div>
+              <div style="font-size:11.5px; font-weight:600; color:var(--black); margin:2px 0;">10 phút – 2 giờ</div>
+              <div style="font-size:11.5px; color:var(--grey-dark);">Linh hồn, tạo tính cách</div>
+            </div>
+            <div class="mm-branch is-dark" style="flex:1; display:flex; flex-direction:column; justify-content:center; border-left:3px solid var(--gold);">
+              <div style="font-family:var(--font-display); font-size:22px; text-transform:uppercase; font-weight:300; color:var(--ivory);">Base Notes</div>
+              <div style="font-size:11.5px; font-weight:600; color:var(--gold); margin:2px 0;">Từ 2 giờ trở đi</div>
+              <div style="font-size:11.5px; color:#cfcdc7;">Dư âm sâu, giữ mùi lâu</div>
+            </div>
+          </div>
+
+          <div></div>
+
+          <div style="display:flex; flex-direction:column; gap:12px; z-index:2;">
+            <div class="grid-3" style="flex:1; gap:10px;">
+              <div class="mm-branch" style="display:flex; flex-direction:column; justify-content:space-between;">
+                <div><div class="label-xs">Citrus</div><strong style="font-size:15px;">Cam chanh</strong></div>
+                <div><div style="font-size:12px; font-weight:600; border-left:2px solid var(--gold); padding-left:7px; margin-bottom:4px;">Tươi mới</div><div style="font-size:11.5px; color:var(--grey-dark);">Chanh, cam, bergamot</div></div>
+              </div>
+              <div class="mm-branch" style="display:flex; flex-direction:column; justify-content:space-between;">
+                <div><div class="label-xs">Herbal</div><strong style="font-size:15px;">Thảo mộc</strong></div>
+                <div><div style="font-size:12px; font-weight:600; border-left:2px solid var(--gold); padding-left:7px; margin-bottom:4px;">Thư thái</div><div style="font-size:11.5px; color:var(--grey-dark);">Oải hương, bạc hà</div></div>
+              </div>
+              <div class="mm-branch" style="display:flex; flex-direction:column; justify-content:space-between;">
+                <div><div class="label-xs">Marine</div><strong style="font-size:15px;">Hương biển</strong></div>
+                <div><div style="font-size:12px; font-weight:600; border-left:2px solid var(--gold); padding-left:7px; margin-bottom:4px;">Mát lành</div><div style="font-size:11.5px; color:var(--grey-dark);">Gió biển, rong biển</div></div>
+              </div>
+            </div>
+
+            <div class="grid-4" style="flex:1; gap:10px;">
+              <div class="mm-branch" style="display:flex; flex-direction:column; justify-content:space-between;">
+                <div><div class="label-xs">Floral</div><strong style="font-size:15px;">Hương hoa</strong></div>
+                <div><div style="font-size:12px; font-weight:600; border-left:2px solid var(--gold); padding-left:7px; margin-bottom:4px;">Lãng mạn</div><div style="font-size:11.5px; color:var(--grey-dark);">Hoa hồng, hoa nhài</div></div>
+              </div>
+              <div class="mm-branch" style="display:flex; flex-direction:column; justify-content:space-between;">
+                <div><div class="label-xs">Green</div><strong style="font-size:15px;">Hương xanh</strong></div>
+                <div><div style="font-size:12px; font-weight:600; border-left:2px solid var(--gold); padding-left:7px; margin-bottom:4px;">Giữ độ tươi</div><div style="font-size:11.5px; color:var(--grey-dark);">Cỏ, lá cây</div></div>
+              </div>
+              <div class="mm-branch" style="display:flex; flex-direction:column; justify-content:space-between;">
+                <div><div class="label-xs">Fruity</div><strong style="font-size:15px;">Trái cây</strong></div>
+                <div><div style="font-size:12px; font-weight:600; border-left:2px solid var(--gold); padding-left:7px; margin-bottom:4px;">Ngọt mọng</div><div style="font-size:11.5px; color:var(--grey-dark);">Táo, đào, lê</div></div>
+              </div>
+              <div class="mm-branch" style="display:flex; flex-direction:column; justify-content:space-between;">
+                <div><div class="label-xs">Spicy</div><strong style="font-size:15px;">Gia vị</strong></div>
+                <div><div style="font-size:12px; font-weight:600; border-left:2px solid var(--gold); padding-left:7px; margin-bottom:4px;">Tăng độ tỏa</div><div style="font-size:11.5px; color:var(--grey-dark);">Tiêu, gừng, quế</div></div>
+              </div>
+            </div>
+
+            <div class="grid-5" style="flex:1; gap:10px;">
+              <div class="mm-branch" style="padding:11px 12px; display:flex; flex-direction:column; justify-content:space-between;">
+                <div><div class="label-xs">Woods</div><strong style="font-size:14px;">Hương gỗ</strong></div>
+                <div><div style="font-size:11.5px; font-weight:600; border-left:2px solid var(--gold); padding-left:6px; margin-bottom:3px;">Nền vững</div><div style="font-size:11px; color:var(--grey-dark);">Tuyết tùng, đàn hương</div></div>
+              </div>
+              <div class="mm-branch" style="padding:11px 12px; display:flex; flex-direction:column; justify-content:space-between;">
+                <div><div class="label-xs">Ambery</div><strong style="font-size:14px;">Hổ phách</strong></div>
+                <div><div style="font-size:11.5px; font-weight:600; border-left:2px solid var(--gold); padding-left:6px; margin-bottom:3px;">Ấm, gợi cảm</div><div style="font-size:11px; color:var(--grey-dark);">Hổ phách, nhựa thơm</div></div>
+              </div>
+              <div class="mm-branch" style="padding:11px 12px; display:flex; flex-direction:column; justify-content:space-between;">
+                <div><div class="label-xs">Gourmand</div><strong style="font-size:14px;">Ngọt ấm</strong></div>
+                <div><div style="font-size:11.5px; font-weight:600; border-left:2px solid var(--gold); padding-left:6px; margin-bottom:3px;">Ngọt quyến rũ</div><div style="font-size:11px; color:var(--grey-dark);">Vani, caramel</div></div>
+              </div>
+              <div class="mm-branch" style="padding:11px 12px; display:flex; flex-direction:column; justify-content:space-between;">
+                <div><div class="label-xs">Leathery</div><strong style="font-size:14px;">Da thuộc</strong></div>
+                <div><div style="font-size:11.5px; font-weight:600; border-left:2px solid var(--gold); padding-left:6px; margin-bottom:3px;">Sang, sâu</div><div style="font-size:11px; color:var(--grey-dark);">Đồ da thật</div></div>
+              </div>
+              <div class="mm-branch" style="padding:11px 12px; display:flex; flex-direction:column; justify-content:space-between;">
+                <div><div class="label-xs">Musk</div><strong style="font-size:14px;">Xạ hương</strong></div>
+                <div><div style="font-size:11.5px; font-weight:600; border-left:2px solid var(--gold); padding-left:6px; margin-bottom:3px;">Bám da, mềm</div><div style="font-size:11px; color:var(--grey-dark);">Xạ hương trắng</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <div class="brand-lockup"><span>YaMe.vn</span><span class="brand-dot"></span><span>MBB</span></div>
+        <span class="page-num">16 / 22</span>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SLIDE 17 — CẢM NHẬN HƯƠNG & NGUỒN NGUYÊN LIỆU
+         ====================================================================== -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">Phần 3 · Hiểu về mùi hương: Cảm nhận &amp; Nguyên liệu</div>
+          <h2 class="h-display h-title">Cảm nhận hương &amp; Nguồn nguyên liệu</h2>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-2" style="flex:1; min-height:0; gap:24px;">
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="mm-root" style="padding:16px 20px;">
+              <div class="mm-kicker">Cơ chế cảm nhận</div>
+              <div style="font-size:17px; font-weight:600; color:var(--ivory);">Cùng 1 chai nước hoa, không ai ngửi giống ai</div>
+              <div style="font-size:12px; color:#cfcdc7; margin-top:4px;"><strong style="color:var(--gold);">Độ tỏa:</strong> lan xa bao nhiêu &nbsp;·&nbsp; <strong style="color:var(--gold);">Độ lưu:</strong> bám lâu bao nhiêu</div>
+            </div>
+
+            <div style="border-left:2px solid var(--gold); margin-left:18px; padding-left:18px; display:flex; flex-direction:column; gap:10px; flex:1; justify-content:center;">
+              <div class="mm-branch" style="padding:12px 15px;">
+                <strong style="font-size:13.5px;">01 · pH &amp; độ ẩm da</strong> — <span style="font-size:12.5px; color:var(--grey-dark);">Quyết định tốc độ bám và cách tầng hương mở ra.</span>
+              </div>
+              <div class="mm-branch" style="padding:12px 15px;">
+                <strong style="font-size:13.5px;">02 · Nhiệt độ cơ thể</strong> — <span style="font-size:12.5px; color:var(--grey-dark);">Da ấm khuếch tán phân tử hương mạnh hơn.</span>
+              </div>
+              <div class="mm-branch" style="padding:12px 15px;">
+                <strong style="font-size:13.5px;">03 · Điểm mù khứu giác</strong> — <span style="font-size:12.5px; color:var(--grey-dark);">Do gen, mỗi người không ngửi được một số mùi.</span>
+              </div>
+              <div class="mm-branch" style="padding:12px 15px;">
+                <strong style="font-size:13.5px;">04 · Môi trường</strong> — <span style="font-size:12.5px; color:var(--grey-dark);">Khí hậu, độ ẩm, phòng kín hay ngoài trời.</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="mm-root" style="padding:16px 20px; background:var(--grey-light); color:var(--black); border-left-color:var(--black);">
+              <div class="mm-kicker" style="color:var(--grey-dark);">Nguồn gốc nguyên liệu</div>
+              <div style="font-size:17px; font-weight:600; color:var(--black);">3 nguồn tạo nên hương thơm</div>
+              <div style="font-size:12px; color:var(--grey-dark); margin-top:4px;">Tự nhiên và tổng hợp bổ trợ nhau</div>
+            </div>
+
+            <div style="border-left:2px solid var(--black); margin-left:18px; padding-left:18px; display:flex; flex-direction:column; gap:10px; flex:1; justify-content:center;">
+              <div class="mm-branch is-soft" style="padding:13px 16px;">
+                <strong style="font-size:14px; display:block; margin-bottom:2px;">01 · Nguồn tự nhiên</strong>
+                <span style="font-size:12.5px; color:var(--grey-dark);">Chiết xuất hoa, cây, nhựa → <strong>chất lượng cao, sang trọng</strong>.</span>
+              </div>
+              <div class="mm-branch is-soft" style="padding:13px 16px;">
+                <strong style="font-size:14px; display:block; margin-bottom:2px;">02 · Tổng hợp &amp; công nghệ</strong>
+                <span style="font-size:12.5px; color:var(--grey-dark);">Tạo trong phòng thí nghiệm → <strong>ổn định, đa dạng, giá hợp lý</strong>.</span>
+              </div>
+              <div class="mm-branch is-soft" style="padding:13px 16px;">
+                <strong style="font-size:14px; display:block; margin-bottom:2px;">03 · Công nghệ phân tử</strong>
+                <span style="font-size:12.5px; color:var(--grey-dark);">Mô phỏng mùi hiếm trong tự nhiên → <strong>đẳng cấp, khác biệt</strong>.</span>
+              </div>
+            </div>
+
+            <div class="callout-gold" style="font-size:12px;">
+              <strong>Lưu ý:</strong> Trái cây &amp; xạ hương thường dùng nguồn tổng hợp vì chiết xuất tự nhiên rất ít dầu hoặc thay nguyên liệu động vật.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <div class="brand-lockup"><span>YaMe.vn</span><span class="brand-dot"></span><span>MBB</span></div>
+        <span class="page-num">17 / 22</span>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SLIDE 18 — CÁCH XỊT CHUẨN & VAI TRÒ TỪNG SẢN PHẨM
+         ====================================================================== -->
+    <section class="slide">
+      <div class="slide-header" style="margin-bottom:14px;">
+        <div>
+          <div class="eyebrow">Phần 3 · Hiểu về mùi hương: Cách xịt chuẩn &amp; Vai trò sản phẩm</div>
+          <h2 class="h-display h-title-sm">Cách xịt chuẩn &amp; Vai trò từng sản phẩm</h2>
+        </div>
+      </div>
+
+      <div class="slide-body" style="gap:14px;">
+        <div class="grid-3">
+          <div class="mm-branch" style="padding:12px 15px;">
+            <div style="display:flex; align-items:baseline; gap:10px; margin-bottom:3px;">
+              <span style="font-family:var(--font-display); font-size:24px; font-weight:600; color:var(--gold);">01</span>
+              <strong style="font-size:14.5px;">Xịt lên da sạch</strong>
+            </div>
+            <div style="font-size:12px; color:var(--grey-dark);">Ngay sau khi tắm. Tránh xịt khi đang ra nhiều mồ hôi.</div>
+          </div>
+          <div class="mm-branch" style="padding:12px 15px;">
+            <div style="display:flex; align-items:baseline; gap:10px; margin-bottom:3px;">
+              <span style="font-family:var(--font-display); font-size:24px; font-weight:600; color:var(--gold);">02</span>
+              <strong style="font-size:14.5px;">Vào điểm mạch đập</strong>
+            </div>
+            <div style="font-size:12px; color:var(--grey-dark);">Sau tai, cổ tay, hai bên cổ — da ấm giúp tỏa hương tốt hơn.</div>
+          </div>
+          <div class="mm-branch" style="padding:12px 15px;">
+            <div style="display:flex; align-items:baseline; gap:10px; margin-bottom:3px;">
+              <span style="font-family:var(--font-display); font-size:24px; font-weight:600; color:var(--gold);">03</span>
+              <strong style="font-size:14.5px;">Cách 8 cm · 2–4 lần xịt</strong>
+            </div>
+            <div style="font-size:12px; color:var(--grey-dark);">Không chà xát sau khi xịt. Cẩn thận với quần áo sáng màu.</div>
+          </div>
+        </div>
+
+        <div style="flex:1; min-height:0; display:flex; flex-direction:column; gap:8px;">
+          <div class="label-xs">Personal care làm sạch &amp; tạo nền → Nước hoa tạo dấu ấn chính</div>
+          <div class="grid-5" style="flex:1; min-height:0;">
+            <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; padding:13px 14px;">
+              <div>
+                <div class="prod-card-head"><strong style="font-size:13px;">Sữa tắm, dầu gội</strong><img class="yame-mini-icon" src="assets/slides/yame-icon.png" alt="YaMe" /></div>
+                <div style="font-size:11.5px; color:var(--grey-dark);">Làm sạch, thơm mát lúc tắm.</div>
+              </div>
+              <div class="prod-img-wrap"><img src="assets/slides/prod-bodywash.jpg" alt="Sữa tắm, dầu gội YaMe" /></div>
+              <div><div class="bar-track"><span class="bar-seg on"></span><span class="bar-seg"></span><span class="bar-seg"></span><span class="bar-seg"></span><span class="bar-seg"></span></div><div style="font-size:11px; color:var(--grey-dark);">Hương nhẹ, trôi theo nước.</div></div>
+            </div>
+            <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; padding:13px 14px;">
+              <div>
+                <div class="prod-card-head"><strong style="font-size:13px;">Dung dịch vệ sinh</strong><img class="yame-mini-icon" src="assets/slides/yame-icon.png" alt="YaMe" /></div>
+                <div style="font-size:11.5px; color:var(--grey-dark);">Làm sạch dịu nhẹ, cân bằng.</div>
+              </div>
+              <div class="prod-img-wrap"><img src="assets/slides/prod-intimate.jpg" alt="Dung dịch vệ sinh YaMe" /></div>
+              <div><div class="bar-track"><span class="bar-seg on"></span><span class="bar-seg"></span><span class="bar-seg"></span><span class="bar-seg"></span><span class="bar-seg"></span></div><div style="font-size:11px; color:var(--grey-dark);">Không xịt nước hoa/mist vào vùng kín.</div></div>
+            </div>
+            <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; padding:13px 14px;">
+              <div>
+                <div class="prod-card-head"><strong style="font-size:13px;">Lăn khử mùi</strong><img class="yame-mini-icon" src="assets/slides/yame-icon.png" alt="YaMe" /></div>
+                <div style="font-size:11.5px; color:var(--grey-dark);">Ngăn mùi cơ thể suốt ngày.</div>
+              </div>
+              <div class="prod-img-wrap"><img src="assets/slides/prod-deo.jpg" alt="Lăn khử mùi YaMe" /></div>
+              <div><div class="bar-track"><span class="bar-seg on"></span><span class="bar-seg on"></span><span class="bar-seg"></span><span class="bar-seg"></span><span class="bar-seg"></span></div><div style="font-size:11px; color:var(--grey-dark);">Nhiệm vụ chính là khử mùi.</div></div>
+            </div>
+            <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; padding:13px 14px;">
+              <div>
+                <div class="prod-card-head"><strong style="font-size:13px;">Body mist</strong><img class="yame-mini-icon" src="assets/slides/yame-icon.png" alt="YaMe" /></div>
+                <div style="font-size:11.5px; color:var(--grey-dark);">Làm mới, thơm nhẹ trong ngày.</div>
+              </div>
+              <div class="prod-img-wrap"><img src="assets/slides/prod-bodymist.jpg" alt="Body mist YaMe" /></div>
+              <div><div class="bar-track"><span class="bar-seg on"></span><span class="bar-seg on"></span><span class="bar-seg on"></span><span class="bar-seg"></span><span class="bar-seg"></span></div><div style="font-size:11px; color:var(--grey-dark);">Nồng độ thấp, lưu 1–2 giờ.</div></div>
+            </div>
+            <div class="card-dark" style="display:flex; flex-direction:column; justify-content:space-between; padding:13px 14px; border-top:3px solid var(--gold);">
+              <div>
+                <div class="prod-card-head"><strong style="font-size:13px; color:var(--ivory);">Nước hoa (EDT, EDP)</strong><img class="yame-mini-icon" src="assets/slides/yame-icon.png" alt="YaMe" /></div>
+                <div style="font-size:11.5px; color:#cfcdc7;">Tạo dấu ấn cá nhân chính.</div>
+              </div>
+              <div class="prod-img-wrap"><img src="assets/slides/prod-perfume.jpg" alt="Nước hoa EDT EDP YaMe" /></div>
+              <div><div class="bar-track"><span class="bar-seg on"></span><span class="bar-seg on"></span><span class="bar-seg on"></span><span class="bar-seg on"></span><span class="bar-seg on"></span></div><div style="font-size:11px; color:#cfcdc7;">Nồng độ cao, lưu 3–8 giờ.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <div class="brand-lockup"><span>YaMe.vn</span><span class="brand-dot"></span><span>MBB</span></div>
+        <span class="page-num">18 / 22</span>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SLIDE 19 — LAYERING THEO NHU CẦU
+         ====================================================================== -->
+    <section class="slide">
+      <div class="slide-header" style="margin-bottom:14px;">
+        <div>
+          <div class="eyebrow">Phần 3 · Hiểu về mùi hương: Phối lớp (Layering)</div>
+          <h2 class="h-display h-title-sm">Phối lớp để thơm lâu hơn</h2>
+          <p class="subtitle">Sản phẩm nhẹ đi trước, nước hoa sau cùng. Dùng body mist để làm mới trong ngày.</p>
+        </div>
+      </div>
+
+      <div class="slide-body" style="gap:18px;">
+        <div style="display:grid; grid-template-columns: 1fr 20px 1fr 20px 1fr 20px 1fr; align-items:center; gap:6px;">
+          <div class="mm-branch" style="padding:12px 14px;"><div class="label-xs">01</div><strong style="font-size:14px;">Tắm, gội, vệ sinh</strong><div style="font-size:11.5px; color:var(--grey-dark);">Làm sạch, tạo nền</div></div>
+          <div style="text-align:center; color:var(--gold); font-weight:700;">→</div>
+          <div class="mm-branch" style="padding:12px 14px;"><div class="label-xs">02</div><strong style="font-size:14px;">Lăn khử mùi</strong><div style="font-size:11.5px; color:var(--grey-dark);">Kiểm soát mùi cơ thể</div></div>
+          <div style="text-align:center; color:var(--gold); font-weight:700;">→</div>
+          <div class="mm-branch" style="padding:12px 14px;"><div class="label-xs">03</div><strong style="font-size:14px;">Body mist</strong><div style="font-size:11.5px; color:var(--grey-dark);">Lớp hương nền nhẹ</div></div>
+          <div style="text-align:center; color:var(--gold); font-weight:700;">→</div>
+          <div class="mm-branch is-dark" style="padding:12px 14px; border-left:3px solid var(--gold);"><div class="label-xs" style="color:var(--gold);">04</div><strong style="font-size:14px; color:var(--ivory);">Nước hoa</strong><div style="font-size:11.5px; color:#cfcdc7;">Lớp cuối, điểm mạch</div></div>
+        </div>
+
+        <div style="position:relative; flex:1; display:grid; grid-template-columns: 230px 56px 1fr; align-items:center;">
+          <svg class="mm-svg" viewBox="0 0 1176 330" preserveAspectRatio="none">
+            <path d="M 230 165 C 258 165, 258 55, 286 55" fill="none" stroke="#d4d0c7" stroke-width="2" />
+            <path d="M 230 165 L 286 165" fill="none" stroke="#000000" stroke-width="2" />
+            <path d="M 230 165 C 258 165, 258 275, 286 275" fill="none" stroke="#fbb118" stroke-width="2.2" />
+            <circle cx="230" cy="165" r="4.5" fill="#fbb118" />
+          </svg>
+
+          <div class="mm-root" style="padding:20px 18px; z-index:2;">
+            <div class="mm-title" style="font-size:21px;">Bạn muốn<br />mùi hương<br />thế nào?</div>
+          </div>
+
+          <div></div>
+
+          <div style="display:flex; flex-direction:column; gap:12px; z-index:2;">
+            <div class="mm-branch is-soft" style="display:grid; grid-template-columns:260px 1fr; gap:16px; align-items:center;">
+              <div><span class="chip" style="background:#ffffff; margin-bottom:4px;">Nhẹ nhàng</span><div style="font-weight:600; font-size:14px;">Giữ mùi bộ chăm sóc cá nhân</div></div>
+              <div style="font-size:13px; color:var(--grey-dark);">Xịt <strong>body mist nhẹ</strong> sau khi lau khô; xịt dặm lại trong ngày khi muốn làm mới.</div>
+            </div>
+            <div class="mm-branch" style="display:grid; grid-template-columns:260px 1fr; gap:16px; align-items:center;">
+              <div><span class="chip" style="margin-bottom:4px;">Chuẩn mùi</span><div style="font-weight:600; font-size:14px;">Làm nổi bật nước hoa đã chọn</div></div>
+              <div style="font-size:13px; color:var(--grey-dark);">Tắm gội + khử mùi → <strong>bỏ qua body mist</strong> → xịt thẳng nước hoa ở cổ &amp; cổ tay.</div>
+            </div>
+            <div class="mm-branch" style="border-color:var(--black); display:grid; grid-template-columns:260px 1fr; gap:16px; align-items:center;">
+              <div><span class="chip chip-dark" style="margin-bottom:4px;">Đa tầng · Bám lâu</span><div style="font-weight:600; font-size:14px;">Phối body mist với nước hoa</div></div>
+              <div style="font-size:13px; color:var(--grey-dark);">Lớp <strong>mist nhẹ toàn thân</strong> + <strong>nước hoa ở điểm mạch</strong> (bắt đầu ít lượng, ưu tiên cặp gợi ý).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <div class="brand-lockup"><span>YaMe.vn</span><span class="brand-dot"></span><span>MBB</span></div>
+        <span class="page-num">19 / 22</span>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SLIDE 20 — PHẦN 4: 5 BƯỚC PHA & BỘ DỤNG CỤ
+         ====================================================================== -->
+    <section class="slide">
+      <div class="slide-header" style="margin-bottom:14px;">
+        <div>
+          <div class="eyebrow">Phần 4 · Thực hành pha nước hoa: 5 bước &amp; Dụng cụ</div>
+          <h2 class="h-display h-title-sm">5 bước pha chế &amp; Bộ dụng cụ</h2>
+        </div>
+      </div>
+
+      <div class="slide-body" style="gap:16px;">
+        <div class="grid-5">
+          <div class="mm-branch" style="padding:16px 14px;">
+            <div style="font-family:var(--font-display); font-size:30px; font-weight:500; color:var(--gold); line-height:1; margin-bottom:6px;">01</div>
+            <strong style="display:block; font-size:14px; margin-bottom:4px;">Chọn phong cách</strong>
+            <div style="font-size:12px; color:var(--grey-dark);">Đi làm, đi tiệc, du lịch hay thể thao?</div>
+          </div>
+          <div class="mm-branch" style="padding:16px 14px;">
+            <div style="font-family:var(--font-display); font-size:30px; font-weight:500; color:var(--gold); line-height:1; margin-bottom:6px;">02</div>
+            <strong style="display:block; font-size:14px; margin-bottom:4px;">Nhận base</strong>
+            <div style="font-size:12px; color:var(--grey-dark);">Nhận hương nền tương ứng phong cách.</div>
+          </div>
+          <div class="mm-branch" style="padding:16px 14px;">
+            <div style="font-family:var(--font-display); font-size:30px; font-weight:500; color:var(--gold); line-height:1; margin-bottom:6px;">03</div>
+            <strong style="display:block; font-size:14px; margin-bottom:4px;">Thử đơn hương</strong>
+            <div style="font-size:12px; color:var(--grey-dark);">Ngửi giấy thử, chọn 1–3 note.</div>
+          </div>
+          <div class="mm-branch" style="padding:16px 14px;">
+            <div style="font-family:var(--font-display); font-size:30px; font-weight:500; color:var(--gold); line-height:1; margin-bottom:6px;">04</div>
+            <strong style="display:block; font-size:14px; margin-bottom:4px;">Nhỏ từng giọt</strong>
+            <div style="font-size:12px; color:var(--grey-dark);">Khuấy nhẹ, ngửi lại và cân chỉnh.</div>
+          </div>
+          <div class="mm-branch is-dark" style="padding:16px 14px; border-top:3px solid var(--gold);">
+            <div style="font-family:var(--font-display); font-size:30px; font-weight:500; color:var(--gold); line-height:1; margin-bottom:6px;">05</div>
+            <strong style="display:block; font-size:14px; margin-bottom:4px; color:var(--ivory);">Đặt tên chai</strong>
+            <div style="font-size:12px; color:#cfcdc7;">Chiết chai và dán nhãn tên riêng.</div>
+          </div>
+        </div>
+
+        <div class="callout-dark" style="display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:12.5px; padding:13px 18px;">
+          <span><strong>Mẹo khi pha:</strong></span>
+          <span>Chưa ưng? Thêm 1 giọt</span>
+          <span>• Đơn hương ~20–30% base</span>
+          <span>• Tối đa 3 note</span>
+          <span>• Vanilla, Patchouli: vài giọt</span>
+          <span>• Để chai nghỉ 1–2 ngày</span>
+        </div>
+
+        <div class="mm-branch is-soft" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; padding:18px 20px;">
+          <div class="label-xs" style="color:var(--black);">Dụng cụ trên bàn</div>
+          <div class="grid-4" style="gap:12px;">
+            <div class="mm-branch" style="padding:14px;">
+              <strong style="display:block; font-size:14px; margin-bottom:3px;">01 · Cốc pha</strong>
+              <span style="font-size:12px; color:var(--grey-dark);">Đựng base &amp; đơn hương để phối trộn.</span>
+            </div>
+            <div class="mm-branch" style="padding:14px;">
+              <strong style="display:block; font-size:14px; margin-bottom:3px;">02 · Ống đong</strong>
+              <span style="font-size:12px; color:var(--grey-dark);">Đong đúng thể tích hương nền base.</span>
+            </div>
+            <div class="mm-branch" style="padding:14px;">
+              <strong style="display:block; font-size:14px; margin-bottom:3px;">03 · Ống nhỏ giọt</strong>
+              <span style="font-size:12px; color:var(--grey-dark);">Lấy đơn hương, nhỏ từng giọt vào cốc.</span>
+            </div>
+            <div class="mm-branch" style="padding:14px;">
+              <strong style="display:block; font-size:14px; margin-bottom:3px;">04 · Đũa khuấy</strong>
+              <span style="font-size:12px; color:var(--grey-dark);">Trộn đều đơn hương vào base.</span>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; font-size:12px; color:var(--grey-dark); padding-top:6px; border-top:1px solid var(--border);">
+            <span><strong style="color:var(--black);">Đi kèm:</strong> Giấy thử mùi · Chai đựng · Nhãn tên</span>
+            <span><em>*Tỷ lệ &amp; thời gian nghỉ tham khảo theo nồng độ thực tế.</em></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <div class="brand-lockup"><span>YaMe.vn</span><span class="brand-dot"></span><span>MBB</span></div>
+        <span class="page-num">20 / 22</span>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SLIDE 21 — 4 BASE THEO PHONG CÁCH & GỢI Ý MIX
+         ====================================================================== -->
+    <section class="slide">
+      <div class="slide-header" style="margin-bottom:14px;">
+        <div>
+          <div class="eyebrow">Phần 4 · Thực hành pha nước hoa: 4 Base &amp; Gợi ý mix</div>
+          <h2 class="h-display h-title-sm">4 Base theo phong cách &amp; Gợi ý mix</h2>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-4" style="flex:1; min-height:0;">
+          <div class="mix-card">
+            <div class="mix-head">
+              <div class="mix-thumb"><img src="assets/slides/scent-work.jpg" alt="Đi làm" /></div>
+              <div>
+                <div class="label-xs" style="margin-bottom:1px;">Work</div>
+                <strong style="font-size:17px; display:block;">Đi làm</strong>
+                <div style="font-size:11.5px; color:var(--grey-dark);">Tươi – cay nhẹ – gỗ</div>
+              </div>
+            </div>
+            <div style="background:var(--black); color:var(--ivory); padding:9px 11px; border-radius:5px; border-left:3px solid var(--gold);">
+              <div class="label-xs" style="color:var(--gold); margin-bottom:1px;">Base</div>
+              <strong style="font-size:14px;">Dior Sauvage</strong>
+            </div>
+            <div style="font-size:12.5px; line-height:1.55; color:var(--grey-dark);">
+              <div class="label-xs" style="color:var(--black); margin-bottom:4px;">+ Nên thêm</div>
+              <div><strong style="color:var(--black);">Bergamot</strong> — sạch, gọn</div>
+              <div><strong style="color:var(--black);">Fougère</strong> — chuẩn công sở</div>
+              <div><strong style="color:var(--black);">Cedarwood</strong> — vững, bền</div>
+            </div>
+            <div style="margin-top:auto; padding-top:8px; border-top:1px solid var(--border); font-size:12px; color:var(--grey-dark);">
+              <strong style="color:var(--black);">× Hạn chế:</strong> Vanilla, Fruity
+            </div>
+          </div>
+
+          <div class="mix-card">
+            <div class="mix-head">
+              <div class="mix-thumb"><img src="assets/slides/scent-party.jpg" alt="Đi tiệc" /></div>
+              <div>
+                <div class="label-xs" style="margin-bottom:1px;">Party</div>
+                <strong style="font-size:17px; display:block;">Đi tiệc</strong>
+                <div style="font-size:11.5px; color:var(--grey-dark);">Gỗ – khoáng, cam đắng</div>
+              </div>
+            </div>
+            <div style="background:var(--black); color:var(--ivory); padding:9px 11px; border-radius:5px; border-left:3px solid var(--gold);">
+              <div class="label-xs" style="color:var(--gold); margin-bottom:1px;">Base</div>
+              <strong style="font-size:14px;">Terre d’Hermès</strong>
+            </div>
+            <div style="font-size:12.5px; line-height:1.55; color:var(--grey-dark);">
+              <div class="label-xs" style="color:var(--black); margin-bottom:4px;">+ Nên thêm</div>
+              <div><strong style="color:var(--black);">Vetiver</strong> — sâu hơn</div>
+              <div><strong style="color:var(--black);">Sandalwood</strong> — mịn, sang</div>
+              <div><strong style="color:var(--black);">Pepper</strong> — thêm cá tính</div>
+            </div>
+            <div style="margin-top:auto; padding-top:8px; border-top:1px solid var(--border); font-size:12px; color:var(--grey-dark);">
+              <strong style="color:var(--black);">× Hạn chế:</strong> Aquatic, nhiều Fruity
+            </div>
+          </div>
+
+          <div class="mix-card">
+            <div class="mix-head">
+              <div class="mix-thumb"><img src="assets/slides/scent-travel.jpg" alt="Du lịch" /></div>
+              <div>
+                <div class="label-xs" style="margin-bottom:1px;">Travel</div>
+                <strong style="font-size:17px; display:block;">Du lịch</strong>
+                <div style="font-size:11.5px; color:var(--grey-dark);">Gỗ – nước, cây cỏ</div>
+              </div>
+            </div>
+            <div style="background:var(--black); color:var(--ivory); padding:9px 11px; border-radius:5px; border-left:3px solid var(--gold);">
+              <div class="label-xs" style="color:var(--gold); margin-bottom:1px;">Base</div>
+              <strong style="font-size:14px;">When the Rain Stops</strong>
+            </div>
+            <div style="font-size:12.5px; line-height:1.55; color:var(--grey-dark);">
+              <div class="label-xs" style="color:var(--black); margin-bottom:4px;">+ Nên thêm</div>
+              <div><strong style="color:var(--black);">Aquatic</strong> — mát lành hơn</div>
+              <div><strong style="color:var(--black);">Orange</strong> — vui tươi, nắng</div>
+              <div><strong style="color:var(--black);">Lavender</strong> — thư thái</div>
+            </div>
+            <div style="margin-top:auto; padding-top:8px; border-top:1px solid var(--border); font-size:12px; color:var(--grey-dark);">
+              <strong style="color:var(--black);">× Hạn chế:</strong> Vanilla, Patchouli đậm
+            </div>
+          </div>
+
+          <div class="mix-card">
+            <div class="mix-head">
+              <div class="mix-thumb"><img src="assets/slides/scent-sport.jpg" alt="Thể thao" /></div>
+              <div>
+                <div class="label-xs" style="margin-bottom:1px;">Sport</div>
+                <strong style="font-size:17px; display:block;">Thể thao</strong>
+                <div style="font-size:11.5px; color:var(--grey-dark);">Biển – muối khoáng</div>
+              </div>
+            </div>
+            <div style="background:var(--black); color:var(--ivory); padding:9px 11px; border-radius:5px; border-left:3px solid var(--gold);">
+              <div class="label-xs" style="color:var(--gold); margin-bottom:1px;">Base</div>
+              <strong style="font-size:14px;">Le Sel d’Issey</strong>
+            </div>
+            <div style="font-size:12.5px; line-height:1.55; color:var(--grey-dark);">
+              <div class="label-xs" style="color:var(--black); margin-bottom:4px;">+ Nên thêm</div>
+              <div><strong style="color:var(--black);">Aquatic</strong> — mát hơn</div>
+              <div><strong style="color:var(--black);">Ginger</strong> — thêm năng lượng</div>
+              <div><strong style="color:var(--black);">Musk</strong> — sạch, bám da</div>
+            </div>
+            <div style="margin-top:auto; padding-top:8px; border-top:1px solid var(--border); font-size:12px; color:var(--grey-dark);">
+              <strong style="color:var(--black);">× Hạn chế:</strong> Vanilla, Fruity, Patchouli
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <div class="brand-lockup"><span>YaMe.vn</span><span class="brand-dot"></span><span>MBB</span></div>
+        <span class="page-num">21 / 22</span>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SLIDE 22 — BẢNG ĐƠN HƯƠNG ĐỂ MIX
+         ====================================================================== -->
+    <section class="slide">
+      <div class="slide-header" style="margin-bottom:14px;">
+        <div>
+          <div class="eyebrow">Phần 4 · Thực hành pha nước hoa: 14 đơn hương để mix</div>
+          <h2 class="h-display h-title-sm">Bảng đơn hương để mix (Chọn 1–3 note)</h2>
+        </div>
+        <div style="font-size:11.5px; color:var(--grey-dark); max-width:340px; text-align:right;">
+          *Fougère là accord (cam chanh, oải hương, rêu sồi) dùng như 1 đơn hương để mix.
+        </div>
+      </div>
+
+      <div class="slide-body" style="gap:14px;">
+        <div style="display:grid; grid-template-columns:195px 1fr; gap:14px; align-items:stretch;">
+          <div class="mm-root" style="padding:14px 16px;">
+            <div class="mm-kicker">Thêm độ tươi</div>
+            <div class="mm-title" style="font-size:20px;">Hương đầu</div>
+          </div>
+          <div class="grid-4" style="gap:10px;">
+            <div class="mm-branch"><strong style="display:block; font-size:14px; margin-bottom:2px;">Orange</strong><span style="font-size:12px; color:var(--grey-dark);">Cam, vui tươi</span></div>
+            <div class="mm-branch"><strong style="display:block; font-size:14px; margin-bottom:2px;">Bergamot</strong><span style="font-size:12px; color:var(--grey-dark);">Sạch, sáng</span></div>
+            <div class="mm-branch"><strong style="display:block; font-size:14px; margin-bottom:2px;">Lavender</strong><span style="font-size:12px; color:var(--grey-dark);">Lịch lãm, thư thái</span></div>
+            <div class="mm-branch"><strong style="display:block; font-size:14px; margin-bottom:2px;">Aquatic</strong><span style="font-size:12px; color:var(--grey-dark);">Mát lành</span></div>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:195px 1fr; gap:14px; align-items:stretch;">
+          <div class="mm-root" style="padding:14px 16px;">
+            <div class="mm-kicker">Thêm cá tính</div>
+            <div class="mm-title" style="font-size:20px;">Hương giữa</div>
+          </div>
+          <div class="grid-4" style="gap:10px;">
+            <div class="mm-branch"><strong style="display:block; font-size:14px; margin-bottom:2px;">Fruity</strong><span style="font-size:12px; color:var(--grey-dark);">Ngọt mọng</span></div>
+            <div class="mm-branch"><strong style="display:block; font-size:14px; margin-bottom:2px;">Pepper</strong><span style="font-size:12px; color:var(--grey-dark);">Sắc sảo</span></div>
+            <div class="mm-branch"><strong style="display:block; font-size:14px; margin-bottom:2px;">Ginger</strong><span style="font-size:12px; color:var(--grey-dark);">Ấm, năng động</span></div>
+            <div class="mm-branch"><strong style="display:block; font-size:14px; margin-bottom:2px;">Fougère</strong><span style="font-size:12px; color:var(--grey-dark);">Nam tính, sạch</span></div>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:195px 1fr; gap:14px; align-items:stretch;">
+          <div class="mm-root" style="padding:14px 16px;">
+            <div class="mm-kicker">Thêm độ bền</div>
+            <div class="mm-title" style="font-size:20px;">Hương cuối</div>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(6, 1fr); gap:10px;">
+            <div class="mm-branch" style="padding:12px;"><strong style="display:block; font-size:13.5px; margin-bottom:2px;">Sandalwood</strong><span style="font-size:11.5px; color:var(--grey-dark);">Kem mịn, ấm</span></div>
+            <div class="mm-branch" style="padding:12px;"><strong style="display:block; font-size:13.5px; margin-bottom:2px;">Cedarwood</strong><span style="font-size:11.5px; color:var(--grey-dark);">Vững vàng</span></div>
+            <div class="mm-branch" style="padding:12px;"><strong style="display:block; font-size:13.5px; margin-bottom:2px;">Vetiver</strong><span style="font-size:11.5px; color:var(--grey-dark);">Sâu, đất</span></div>
+            <div class="mm-branch" style="padding:12px;"><strong style="display:block; font-size:13.5px; margin-bottom:2px;">Patchouli</strong><span style="font-size:11.5px; color:var(--grey-dark);">Gỗ đất, đậm</span></div>
+            <div class="mm-branch" style="padding:12px;"><strong style="display:block; font-size:13.5px; margin-bottom:2px;">Musk</strong><span style="font-size:11.5px; color:var(--grey-dark);">Bám da, sạch</span></div>
+            <div class="mm-branch" style="padding:12px;"><strong style="display:block; font-size:13.5px; margin-bottom:2px;">Vanilla</strong><span style="font-size:11.5px; color:var(--grey-dark);">Ngọt ấm</span></div>
+          </div>
+        </div>
+
+        <div class="callout-dark" style="margin-top:auto; display:flex; align-items:center; justify-content:space-between; padding:16px 22px;">
+          <div style="font-family:var(--font-display); font-size:22px; text-transform:uppercase; letter-spacing:0.05em; color:var(--ivory);">
+            Mặc mùi hương như mặc một outfit
+          </div>
+          <div class="brand-lockup" style="color:var(--ivory); font-size:14px;">
+            <span>YaMe.vn</span><span class="brand-dot"></span><span>MBB</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <div class="brand-lockup"><span>YaMe.vn</span><span class="brand-dot"></span><span>MBB</span></div>
+        <span class="page-num">22 / 22</span>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Screen Presentation Controls -->
+  <nav class="deck-controls" aria-label="Điều khiển slide">
+    <button type="button" id="btnPrev" title="Slide trước (←)">← Trước</button>
+    <span class="counter" id="slideCounter">01 / 22</span>
+    <button type="button" id="btnNext" title="Slide tiếp (→)">Sau →</button>
+    <span class="sep"></span>
+    <button type="button" id="btnOverview" title="Xem toàn bộ slide (G)">Tổng quan</button>
+    <button type="button" id="btnFullscreen" title="Toàn màn hình (F)">Toàn màn hình</button>
+    <button type="button" id="btnPrint" title="In hoặc lưu PDF (Ctrl+P)">Xuất PDF</button>
+  </nav>
+
+  <script>
+    (function () {
+      const deck = document.getElementById('deck');
+      const slides = Array.from(deck.querySelectorAll('.slide'));
+      const counter = document.getElementById('slideCounter');
+      let current = 0;
+
+      function pad(n) { return String(n).padStart(2, '0'); }
+      function show(idx) {
+        current = Math.max(0, Math.min(slides.length - 1, idx));
+        slides.forEach((s, i) => s.classList.toggle('is-active', i === current));
+        counter.textContent = `${pad(current + 1)} / ${pad(slides.length)}`;
+        history.replaceState(null, '', `#${current + 1}`);
+      }
+      function scaleDeck() {
+        if (document.body.classList.contains('overview-mode')) return;
+        const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+        deck.style.transform = `scale(${scale})`;
+      }
+      function toggleOverview() {
+        const isOverview = document.body.classList.toggle('overview-mode');
+        document.body.classList.toggle('deck-mode', !isOverview);
+        if (isOverview) {
+          slides.forEach((s, i) => {
+            s.style.display = 'flex'; s.style.position = 'relative'; s.style.transformOrigin = 'top left';
+            const wrap = document.createElement('div');
+            wrap.className = 'slide-thumb-wrap';
+            s.parentNode.insertBefore(wrap, s); wrap.appendChild(s);
+            wrap.addEventListener('click', () => { toggleOverview(); show(i); });
+          });
+          requestAnimationFrame(() => {
+            document.querySelectorAll('.slide-thumb-wrap').forEach(w => {
+              w.querySelector('.slide').style.transform = `scale(${w.clientWidth / 1280})`;
+            });
+          });
+        } else {
+          document.querySelectorAll('.slide-thumb-wrap').forEach(w => {
+            const s = w.querySelector('.slide');
+            s.style.display = ''; s.style.position = ''; s.style.transform = ''; s.style.transformOrigin = '';
+            w.parentNode.insertBefore(s, w); w.remove();
+          });
+          show(current); scaleDeck();
+        }
+      }
+
+      document.getElementById('btnPrev').addEventListener('click', () => show(current - 1));
+      document.getElementById('btnNext').addEventListener('click', () => show(current + 1));
+      document.getElementById('btnOverview').addEventListener('click', toggleOverview);
+      document.getElementById('btnPrint').addEventListener('click', () => window.print());
+      document.getElementById('btnFullscreen').addEventListener('click', () => {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+        else document.exitFullscreen?.();
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+          if (!document.body.classList.contains('overview-mode')) { e.preventDefault(); show(current + 1); }
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          if (!document.body.classList.contains('overview-mode')) { e.preventDefault(); show(current - 1); }
+        } else if (e.key === 'g' || e.key === 'G') { toggleOverview(); }
+        else if (e.key === 'f' || e.key === 'F') {
+          if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+          else document.exitFullscreen?.();
+        } else if (e.key === 'Escape' && document.body.classList.contains('overview-mode')) { toggleOverview(); }
+      });
+
+      window.addEventListener('resize', scaleDeck);
+      const hashNum = parseInt(location.hash.replace('#', ''), 10);
+      show(Number.isFinite(hashNum) ? hashNum - 1 : 0);
+      scaleDeck();
+    })();
+  </script>
+</body>
+</html>
